@@ -1,0 +1,11 @@
+{
+ "val":"workdirs/online-nlq-transfer-20261213-r1",
+ "lv":"workdirs/online-interval-lv-20261213-r1",
+ "baseline":"workdirs/online-diverse-read-20261213-r1/report.json",
+ "baseline_sha":"861859e1b3496955cb8592d172b58b878621d65a7e851c00e8af1ef42484543c",
+ "matches_sha":"4c69ec397a6231c97ec1d0a48083e75f89c56eaee8df0a0ad3ea2bef90ca5112",
+ "scope":"Exploratory on reused 444 NLQ val and 1089 LVBench labeled no-clock cases. Previously diversity and supervised ranking showed limited LVBench transfer, subtracting other test stems investigated on small dev. No use of other evaluation prompts when selecting. No decoding, no QA scores needed.",
+ "method":"For each unit Key8 image vector subtract from its archived score the dot product with the unrenormalized average of the 1067 individually normalized NLQ train text embeddings (one global float32 vector). Text-only CPU float32 CLIP L/14. No time labels or videos used to fit. Stable chronological ties. Identical 192-slot bank. No tunable parameter. Controls at half strength, zero, empty text and permuted centering offsets with seed derived from bank ID. Compare against frozen visual temporal redundancy baseline too.",
+ "main":"Centered minus raw at 16 reads, exact at least one hit including unstored cases. Separate 95 percent bootstrap, 10000 replicates seed 1213 clustered by source video, exact two-sided sign flips. Require positive lower and p<.05 in BOTH sets to claim robust transfer. Advance to new QA for this method only if LVBench primary passes. No threshold selection or retuning.",
+ "secondary":"1,4,8,32 hit curves, visual and temporal redundancy within lists, fraction of images shared on average across distinct queries of the same bank, raw misses recovered versus hits lost including single/multiple stored cases, exact same-prompt duplicates included. Compare selected vs rotated lists averaged over all other queries on same bank as an offline diagnostic only. Existing K scores left unchanged. Other comparisons descriptive."
+}

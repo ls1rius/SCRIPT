@@ -1,0 +1,6 @@
+{
+  "id":"proactive-keys-1",
+  "known":"On the 103 lengths and original 300-period schedule, count simulation predicted early scheduling shifts 27456 of 52000 query encodes into updates at equal total cost. No end-to-end speedup assumed.",
+  "contract":"First probe at fill 192, thereafter gap at most 300. Each write observes arrivals only. The worst-case legal next probe u is calculated solely from the last actual probe index, serialized as 4 additional bytes. Precompute a full batch when 16 missing images are guaranteed to remain by u based only on the dyadic rule. After overdue probes fallback to 48 pending until writeback. Control always uses 48. Both reserve key space, use the same per-packet transcoding only when needed and write back.",
+  "trace":"Original two recorded tapes. Probes at 192, multiples of 300, final. Compare to archived full-scan-equivalent selections for all 600 retrievals. Count padded image encodes; separately measure push and query time on a shared device without claiming general timing. Verify byte cap with metadata and restored state. Verify predicted counts and actual unchanged packet content. Report number of proactive batches later evicted within an interval."
+}

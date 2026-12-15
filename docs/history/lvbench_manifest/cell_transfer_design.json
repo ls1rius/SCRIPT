@@ -1,0 +1,6 @@
+{
+ "source":"workdirs/online-cell-capacity-20261213-r1",
+ "nlq":"workdirs/online-nlq-transfer-20261213-r1",
+ "scope":"Follow-up after viewing LVBench single-rotation localization, before cell QA aggregation. Outcomes for W8 dense NLQ already known. Only interval hits, no new QA. For every annotated target, evaluate its own list and the mean across all other same-clip questions, excluding itself and keeping one vote per target. Allow unannotated questions as donors. Only clips with at least two questions. Compare 192-vs-64 change of matched minus other-query hit rate. Cluster by source video with 10000 bootstrap draws, seed 1213. No p value on noninteger fractions.",
+ "checks":"Independent integer-tick cell construction for LVBench 1 Hz using milliseconds and NLQ 3 Hz using arrival ticks. For NLQ keep last 8 plus nested spread grids over 532 earlier ticks (184 vs 56). Verify all W8 ordered selections as sets and reference hits. Same four arms k64, proxy, winner, k192, same ranking and tie priorities. Report winner-proxy independently in each collection. Compare common versus newly covered targets. No transfer claim for QA. Existing clips and W8 scores reused, smaller store replayed as a subset of 192."
+}

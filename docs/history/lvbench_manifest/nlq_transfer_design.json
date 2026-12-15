@@ -1,0 +1,10 @@
+{
+ "scope":"External localization diagnostic on the 444 Ego4D NLQ val queries within 101 locally available 180-second EgoSchema segments from 60 different original videos. Not a full benchmark, QA result, or ground truth natural query schedule. Do not fit on this subset.",
+ "input":"workdirs/online-nlq-overlap-20261213-r1",
+ "clip":"/mnt/ssd2/hli/work/checkpoints/openai--clip-vit-large-patch14",
+ "age_model":"workdirs/online-age-route-20261213-r1/model.json",
+ "capture":"Decode all 5400 source frames, keep every tenth beginning at frame 0 (3 Hz). Store arrival id times 1000 in each replay record, convert back to seconds by dividing by 3000. No future writes. Query only at segment end, same 1 MiB 192 slot W8 and W32 policies. Do not use annotations in writing or reading. Original video-level intervals mapped into the segment, left-closed right-open.",
+ "primary":"W8 top16 stem retrieval vs the next query's top16 on the same segment by lexicographic annotation ID rotation, segments with >=2 queries only. Include duplicate text. Compare exact interval hit at least once. Two-sided exact sign flip by original video plus 95% paired bootstrap over those videos. Require positive lower bound and p<0.05.",
+ "secondary":"All questions including singletons. W32 vs W8 coverage and retrieval, W32 always mixed, hard and adaptive mix using unmodified LVBench weights, expected random 16 from stored set, exact frame presence, best-frame reciprocal rank. Do not treat hit rate as QA. Report how many queries have evidence in the last 32 arrivals and archive clock discrepancies.",
+ "checks":"Verify source hashes, every PTS, duplicate files, states, selected ranks, bytes and encoded counts. Real-time latency is not measured."
+}

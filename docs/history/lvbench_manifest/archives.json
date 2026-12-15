@@ -1,0 +1,72 @@
+{
+  "001": {
+    "size": 3418973560,
+    "path": "video_chunks/videos_chunk_001.zip",
+    "sha256": "45ad120c12134c517bd0ee6ce998d5b8366fad5dfa2add7393297ce20a110b6e"
+  },
+  "002": {
+    "size": 2984952861,
+    "path": "video_chunks/videos_chunk_002.zip",
+    "sha256": "8bb9066dfc32f8979217eee02ee36beb26fd5e9d73fc92d624f0220cf37018a2"
+  },
+  "003": {
+    "size": 5036119592,
+    "path": "video_chunks/videos_chunk_003.zip",
+    "sha256": "557ab1f1a5972a0330357008a7d770cdbe4040b82bd057e3fc9e151ac16f68eb"
+  },
+  "004": {
+    "size": 4138587819,
+    "path": "video_chunks/videos_chunk_004.zip",
+    "sha256": "8c6a594df69c98dee8ccd49c981ac189b27809e9133358fa8f2a5c71021f4edf"
+  },
+  "005": {
+    "size": 4197860091,
+    "path": "video_chunks/videos_chunk_005.zip",
+    "sha256": "958d3593e0465d333c55135f680a2640de2cdeaa78eee7caadbdfdb5d06ab3ab"
+  },
+  "006": {
+    "size": 4613116799,
+    "path": "video_chunks/videos_chunk_006.zip",
+    "sha256": "d01c3cde7f1bfc221aa7dd01df8883dbb40e0719debbaa737922017843557db0"
+  },
+  "007": {
+    "size": 4700749936,
+    "path": "video_chunks/videos_chunk_007.zip",
+    "sha256": "51d71f5270cad57fa74a6deb5da2560de82008dc633356264df26882e3462231"
+  },
+  "008": {
+    "size": 4892078458,
+    "path": "video_chunks/videos_chunk_008.zip",
+    "sha256": "9bb16e97eeb2f15fe23ac0f77d1eca31166703e44c619886610ab01ec763db07"
+  },
+  "009": {
+    "size": 4856143323,
+    "path": "video_chunks/videos_chunk_009.zip",
+    "sha256": "965a54da9de9c1806c8ff96b7cdd58f96def5722da9671d4b8545453678fb51f"
+  },
+  "010": {
+    "size": 5083286141,
+    "path": "video_chunks/videos_chunk_010.zip",
+    "sha256": "7a6880a1255f46b8ddfdd355befe47d6a6e0231040d1a4f15d7105f5eb2b8c98"
+  },
+  "011": {
+    "size": 5250736434,
+    "path": "video_chunks/videos_chunk_011.zip",
+    "sha256": "b94c214fef09577d9674ca84caaece8799ce8f747eb3031905f4c71d55e9513b"
+  },
+  "012": {
+    "size": 5284578644,
+    "path": "video_chunks/videos_chunk_012.zip",
+    "sha256": "d723a29e4a51ffbf2917a26b78387a37d5de7ebe7fd5a024183379e9b02c5a79"
+  },
+  "013": {
+    "size": 5288068238,
+    "path": "video_chunks/videos_chunk_013.zip",
+    "sha256": "d22e70d7f0957604652004830a24ceab7cf7aa51dd9b45ac504a088f2c91e7d8"
+  },
+  "014": {
+    "size": 2081649135,
+    "path": "video_chunks/videos_chunk_014.zip",
+    "sha256": "ab153d9cfc9fb6a615ecc83cc6386233b15a76ef6b59c9d75f951191496187d3"
+  }
+}

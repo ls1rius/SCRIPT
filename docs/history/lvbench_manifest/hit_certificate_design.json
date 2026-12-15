@@ -1,0 +1,7 @@
+{
+ "base":"workdirs/online-diverse-read-20261213-r1",
+ "base_sha":"861859e1b3496955cb8592d172b58b878621d65a7e851c00e8af1ef42484543c",
+ "scope":"After observing hybrid gains on multiple target slots and losses on singleton targets on NLQ and LVBench. Post-hoc algorithmic follow-up, same bank, no retraining, no use of labels in constructing sets. Raw CLIP and greedy hybrid ranking from the frozen runs, 16 displayed frames.",
+ "rule":"For each query enumerate all length-m consecutive windows in the stored time order with any raw top16 inside. Choose the smallest subset of raw top16 stabbing all such windows. Ties favor lexicographic inclusion of the better CLIP ranks. Fill up to 16 slots in hybrid order (including raw candidates). By construction every contiguous interval with at least m stored positions that raw hit must still be hit. There is no guarantee for multi-interval events, events with fewer slots or answer accuracy. m=4 primary picked as a fixed small width, m=1,2,8,16 sensitivity only.",
+ "controls":"Raw top16, unrestricted hybrid, same number of anchors taking raw highest scores regardless of position plus identical hybrid fill. Report gains/losses by stored target counts, number of anchors, 95% video-bootstrap CI and exact two-sided sign tests for m=4 on NLQ and LVBench. Require positive lower bound and p<.05 vs raw on both before additional QA. Relative to unrestricted and top-rank anchors no advantage claim unless positive lower bound and p<.05. Never choose best m from evaluation."
+}

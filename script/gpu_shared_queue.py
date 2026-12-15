@@ -81,14 +81,16 @@ def release(key):
 
 @contextmanager
 def acquire(policy,on_wait):
-    from script.gpu_queue import inventory,preferences
-    indices=preferences(policy);stable={i:0 for i in indices}
+    from script.gpu_queue import inventory,preferences,window_gpus
+    requested=preferences(policy);stable={i:0 for i in requested}
     capacity=int(policy.get('minimum_free_mib',32768))
     if capacity<=0:raise ValueError('Positive GPU memory capacity required')
     key=f'{os.getpid()}-{uuid.uuid4().hex}'
     admitted=None
     try:
         while admitted is None:
+            # GPU3 time window (2026-12-14): re-applied on every poll.
+            indices=[i for i in requested if i in window_gpus()];stable.update({i:0 for i in requested if i not in indices})
             # Inventory and reservation update are atomic among participating jobs.
             with locked_registry() as leases:
                 before=inventory();processes=process_snapshot();usage=allocations();rows=inventory()

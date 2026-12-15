@@ -1,0 +1,9 @@
+{
+ "version":"eva-compact-v1",
+ "source":"workdirs/online-equal-bytes-20261213-r1",
+ "source_sha":"7c2728fed3401b30654a33fa3efed461a90f1218e8edd11a01946d7817cf95c5",
+ "scope":"Use the same 83 LVBench videos, 1274 QA, 900 with annotated duration 1..60 s. Previously seen, exploratory. No new labels or training. 192 slots of 5461 bytes and 4-byte counter = 1048516 bytes. Retrieve by re-encoding the stored JPEGs at read time. No persistent keys, no original pixels, no option text for retrieval. Per-video batching amortizes encoder costs. Compare EVA-CLIP-8B bf16 and previous CLIP-L fp16, query truncation 77, standard 224 center crop, stable top16 by cosine, no clock route. Different models and compute.",
+ "QA":"Same timed prompt, exact same Qwen2.5-VL-7B and letter scoring as archived compact. Reproduce first archived compact result per shard. Paired 2 by 2 with same-video rotated queries using existing derangement for both retrieval models. Reuse archived compact scores. 16 images, 1344 visual tokens. No extra views visible to reader.",
+ "primary":"EVA minus CLIP-L QA accuracy on all 1274. Gated matching claim only if primary and change in matched-minus-rotated advantage both positive with lower 95% video-bootstrap bound >0 and exact paired video flip p<0.05. Report 24 tie priorities. No QA gate based on localization.",
+ "secondary":"Interval hits on 900, exact and +-90 s, within those retaining a target, donor controls, hit transitions. Report all annotated questions separately. Correctness changes by hit status descriptive only. Check CLIP reference selections, latency and peak GPU allocation. Group repeated questions by video. QA timing includes model forward only."
+}

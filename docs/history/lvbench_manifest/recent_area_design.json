@@ -1,0 +1,7 @@
+{
+ "name":"recent-writer-byte-time-1213",
+ "timing":"Secondary exploratory followup to the CPU simulation where the rule lowered W32 inputs by 2524. Not tested on new data. Test the implementation and exact result preservation, not generalization.",
+ "sample":"Same chunk 011, 12 videos, 54198 arrivals, all 111 questions and 232 boundaries. W32 only, 32 pending slots maximum. Identical budget, admission trajectory, compression, and encoder batch of four as in the immediate and carry-over runs.",
+ "rule":"On overflow, first process frames destined to enter the dispersed history on leaving the recent FIFO, in descending payload size. Among the rest, order by max(raw bytes minus 5461, zero) times remaining guaranteed calls in the FIFO (including current), prefer latest on ties. No oracle future query or pixel information. Flush on any query or end.",
+ "checks":"Match GPU counters and peaks to CPU projection. Require post-flush serialized memory, 192 scores and selected 16 images identical to corresponding immediate writer at every applicable boundary. Compare encoded and padded inputs against W32 carry-over. This followup measures work, not elapsed latency."
+}

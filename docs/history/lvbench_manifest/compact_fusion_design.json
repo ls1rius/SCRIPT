@@ -1,0 +1,7 @@
+{
+ "source":"workdirs/online-eva-compact-20261213-r1",
+ "retrieval_sha":"b9149f760fd1d2b76867d828d3ac20d607f08389ed546cb4eaa85a5c8050a7f4",
+ "scope":"Exploratory. Known CLIP and EVA direct short hits 178 vs 188, +52/-42 and average top16 overlap 5.6. Same 1048516 byte compact memory. CPU replay using both scores computed at query time; higher read cost. No option text, ground-truth bounds, clock or future queries for selection.",
+ "primary":"Equal-weight per-question z-score average on 192 resident frames. Compare global top 16 against both single-encoder lists on short intervals. Proceed to a dedicated QA experiment only if both clustered 95% intervals are positive and paired sign flip p<0.05 vs both. This is an exploration filter and cannot infer answer benefit.",
+ "secondary":"Top16 by taking highest available rank from both, ties settled by second-best rank then time. Check short and all-label exact hit, 90 second vicinity, 8/16/32 reference sizes for recall. Include same-video rotated query controls, shared-frame count and loss decomposition into neither retrieved vs at least one single encoder retrieves. Upper bound via union of source top lists uses additional readout and is not a 16-frame method. Video bootstrap, 10000 seed 1213."
+}

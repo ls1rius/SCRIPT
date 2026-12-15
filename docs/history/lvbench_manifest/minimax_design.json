@@ -1,0 +1,14 @@
+{
+ "replay":"workdirs/online-twin-rgb-20261213-r1",
+ "replay_sha":"ec35827a82cdc78a5a6c29a242fc1a3a8086b3a2935f2df0c622214218d80298",
+ "prior":"workdirs/online-twin-capacity-order-20261213-r1",
+ "prior_sha":"4a6af1f4c8c89155f047bc586c854a1c63666dfd94cea866e3057850c0b61fef",
+ "qa":"workdirs/online-prefix-bits-qa-20261213-r1",
+ "qa_sha":"2b5d6058057b7c09dd5af3ebfbdb79c1dfa899d98afdb53fde4c2ceba09c410e",
+ "large":"workdirs/online-prefix-bits-32b-20261213-r1",
+ "codec_sha":"a445bb43dd12df16064b1436ba2416ad04598c6ba58de32defd42b99afeb2a19",
+ "policy_sha":"15898012bc8ef90da513c8901ee307c3a0bdc23950d1b6c87854db80f72fab0d",
+ "scope":"Reused 350 pairs. Prior G/F QA and new temporal overlaps known. No new QA seen. Target earliest eight sites of spread(n,16). Exact ordinal guarantee over arbitrary stops n>=8 for whole-frame slots only. No minimax QA claim.",
+ "storage":"Per branch persistent 1 MiB including count and headers; scratch, input, audit references, outputs and models excluded. Greedy G8, synthesized Q8 Q9 Q11 F14. Fixed per-frame packet cap floor((1048576-8)/k)-20. Replay at 4Hz; no question, end time, or other branch used. Verify G and F against previous inputs. Chronological eight images N and interior reversal B (fixed endpoints); no timestamps in model input.",
+ "tests":"7B chronological co-primary Q8-G and Q11-Q8. Score both correct averaged over 720 common priorities, 10000 cluster bootstrap draws over 329 stems. Require positive 97.5% interval lower bound and two-sided exact sign p<0.025 per contrast. Q9, F and reversal diagnostic. Only if either passes and previous large report passed, replicate 32B same tests. Exploratory given reuse."
+}

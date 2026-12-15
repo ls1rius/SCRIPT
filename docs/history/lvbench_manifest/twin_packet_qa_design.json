@@ -1,0 +1,8 @@
+{
+ "source":"workdirs/online-twin-pool-20261213-r1",
+ "sha":"7533bc150e6d782152b1f4240ed76b41ac4f73d759b331e5b51554518e478667",
+ "prior":"workdirs/online-twin-capacity-order-20261213-r1",
+ "prior_sha":"441f89e5d207e7b309d68b75a4b6004d6f3087c1ae4611f86270608f96f44f4c",
+ "scope":"Descriptive equal byte follow-up of 350 previously used pairs after inspecting a small prefix of image fallback counts. Include fixed packets as an extra sensitivity analysis; no new tuning. Equal bytes of retained state (1580680 each), equal 672 image tokens, encoding, bookkeeping and decoder compute differ. No claim of constant process memory. A denotes 8 RGB slots. E denotes reference RGB 14 slots using more bytes. P and F retain 14 variable or fixed limit encoded packets. Counter, timestamps and each header included.",
+ "method":"Verify selected index list, timestamps, RGB hashes, compressed payload accounting and absolute pixel differences before reuse. Reuse identical E score files, otherwise rerun changed branch only (deduplicate across P/F on exact array equality and same question). One identical E anchor required if new scores. Natural and middle reversal for 7B. Primary outcomes pooled vs A both-correct and pooled order effect vs A, 720 common tie rankings, same normalized stem bootstrap. Report actual counts and all differences to higher byte E. No equivalence beyond exact identity on this sample."
+}

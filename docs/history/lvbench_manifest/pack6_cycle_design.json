@@ -1,0 +1,6 @@
+{
+ "id":"byte-cycle-1",
+ "motivation":"Isolated stored-key lookups are much faster than scans. The incoming image encodes and possible partial writes must also be charged. This two-tape systems diagnostic is independent of QA accuracy.",
+ "cases":"Run 3 passes per tape in cyclic order, with each policy occupying each position once. Policies are PacketStream 5461-byte scan, Key8 singleton and PackedStream padded-to-4 mix6. Consume the same archived packets, include all ordinary admission checks, transcoding, bookkeeping and image encoding. At 192, every 300 and end, use one stem cyclically per checkpoint as a compute probe, not for accuracy. Include per-query text encoding, on-demand image encoding or pending flush, matching and obtaining decoded 16. Padded writes are committed. All states resident. Exclude tape I/O, audit hashes, checkpoint serialization, model load, QA inference. Warm up before timing. Use synchronized wall times on the same leased GPU.",
+ "analysis":"For each tape and pass report total update time, total and median lookup time, total with 25 queries, encode counts including padding and final hashes. Verify identical repeated selections, cache limits and final stored bytes against prior runs. Use measured costs for this workload. Never extrapolate the crossover to other workloads or use the two tapes as independent QA evidence."
+}

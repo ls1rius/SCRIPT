@@ -1,0 +1,6 @@
+{
+ "id":"lv-index-query-1213-v1",
+ "trigger":"The first re-open result used all same-video question stems together and recomputed a full scan separately with identical text batches. It established exact indexing at that batch size. It did not test delayed query arrival.",
+ "data":"Reuse all sealed indices, 1549 questions. Each query receives one question stem, no answer options. Reopen index from disk every time, no persistent GPU feature cache. Count CPU packing, single-text CLIP, GPU key upload, normalization, matching, sorting and decoding 16 images. OS page cache and resident model allowed, first call included. This is retrieval only. Reader excluded.",
+ "comparison":"Default single text with unpadded tokenization, vs previous per-video text batches. Diagnostic single text padded to 77. Compare top 16 sets, exact and maximum absolute score changes, cut-off gaps, and number of decoded JPEGs. If single-query results differ do not describe multi-query agreement as single-query equivalence. Report wall clock only for the default path on shared devices. No new QA claims."
+}

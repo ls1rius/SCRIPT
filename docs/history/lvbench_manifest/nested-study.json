@@ -1,0 +1,8 @@
+{
+  "version":"LVBench-nested-retention-v1",
+  "scope":"Archives 003 to 012 inclusive and 014. All 79 remaining videos, 1201 questions before filtering. Exclude 001,002,013 where development records were visible.",
+  "write":"Use exact JPEG payload of spread192 when that site is retained. Sort all stream arrivals by unsigned bit reversal. Accept only longest prefix that fits, storing n, cutoff and ordinal ids. No re-encoding. No query access.",
+  "primary":"On valid reference intervals at most 60 seconds, test that no spread192 hits are lost and count added hits. Report percentage point gain and 95% video-cluster bootstrap. Full-video references excluded from this measure.",
+  "secondary":"Compare storage and coverage against time and novel on the identical clips. At readout compare stratified CLIP retrieval on nested vs fixed, sixteen RGB observations. Retained input coverage cannot establish better reader scores.",
+  "budget":3161156
+}

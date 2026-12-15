@@ -1,0 +1,7 @@
+{
+ "id":"packed-keys-1",
+ "context":"Exploration on the 20-video 275-question development set tried linear maximum, signed square root, block scales, and a fixed randomized Hadamard transform at 4,6,8 bits. Mix6 agreed on 15.305 of 16 per question vs max8 15.382. Mix8 gave 15.811. The other 83 videos have already been examined for QA, original-key similarity, signed int8 key selection, and other experiments, but not Hadamard compression.",
+ "method":"Frozen codec and seed. Compare packed 6-bit Hadamard keys (576 bytes), 8-bit Hadamard keys (768), and 8-bit ordinary max-scaled keys (768) to the same unquantized normalized features. Three separate normalized Walsh-Hadamard transforms in 256 dimensions. Use the 103-video archive of FP16 CLIP keys, only keys from videos in batches 005-017. CPU float32 dot products, identical per-question normalized text vectors on all sides, stable earlier ties. No gold labels and no bounds.",
+ "primary":"All 83 videos / 1274 questions. Mean overlap out of 16 with unquantized top lists. Require a 97.5 percent video bootstrap lower bound above -0.20 frames for mix6 minus max8 (one extra missing image per five questions in return for a quarter fewer bytes), and above 0 for mix8 minus max8. Resample videos 10000 times, seed 1213, question-weighted. Report exact lists, score deviations and per-video results. Additional precision settings secondary only.",
+ "limits":"Compression retrieval sensitivity, no QA answers inferred. Compare only identical CPU queries. Not an independent dataset or full GPU deployment."
+}

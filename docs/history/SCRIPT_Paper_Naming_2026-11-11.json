@@ -1,0 +1,49 @@
+{
+  "at": "2026-11-11T18:53:06.414137+08:00",
+  "user_request": "模型统一命名SCRIPT，论文暂不叙述定向修复与补读",
+  "title": "SCRIPT: Source-Preserving Semantic Memory for Long-Video Question Answering",
+  "paper_scope": [
+    "source-associated semantic memory and extraction",
+    "context-aware complete observation selection",
+    "compact evidence presentation",
+    "completed-system accuracy and cost; component scope explicitly separated"
+  ],
+  "updates": [
+    "English and Chinese abstracts",
+    "introduction/method/related-work framing",
+    "method diagram",
+    "table labels and SFT presentation names",
+    "supplement and README"
+  ],
+  "checks": {
+    "main": {
+      "pages": 6,
+      "internal_experiment_names_absent": true,
+      "removed_method_terms_absent": true,
+      "no_missing_references": true,
+      "no_layout_or_reference_warnings": true,
+      "visually_checked": true
+    },
+    "supplementary": {
+      "pages": 6,
+      "internal_experiment_names_absent": true,
+      "removed_method_terms_absent": true,
+      "no_missing_references": true,
+      "no_layout_or_reference_warnings": true,
+      "visually_checked": true
+    },
+    "experiment_evidence_unchanged": true,
+    "readme_internal_names_absent": true
+  },
+  "files": {
+    "main.tex": "1c0434ded3628e27bddfbe32014d50b5a7041f44b11ffaf4ba0b1828e18a3262",
+    "main.pdf": "4ddb9063f8977c001a314649f554d03ce3e2006badab8cede833ee4d8e0821db",
+    "supplementary.tex": "bb4591356fdac0990dc6e536bd3422bf90ab27e97bc4afd274369f0a766526ed",
+    "supplementary.pdf": "cc7b130e6310fbce917f54f9ef37849e99d4a5e653324c0590ce8fd7b2cbaec5",
+    "README.md": "d65d37c48af7d0390b44589b3d46fdc31cefde433e37a80f935275fe689d976f",
+    "presentation_mapping_2026-11-11.json": "45542516ed5e763bf18f52b206e75731b14c4ab6d23950c96c0e62fc56832f78"
+  },
+  "experiment_artifacts_modified": false,
+  "new_model_calls": 0,
+  "q6_remains_paused": true
+}

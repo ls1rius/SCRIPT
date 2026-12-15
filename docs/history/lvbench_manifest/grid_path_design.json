@@ -1,0 +1,5 @@
+{
+ "random":"workdirs/online-entry-path-20261213-r1",
+ "scope":"After seeing substantial expected turnover under random subset expansion, reconstruct actual nested dyadic index sets for every candidate count from 64 to 192. LVBench chronological 1 Hz arrival IDs, NLQ last 8 plus dyadic spread over prior 532. Replay scores from the same 192-entry archive without re-encoding, same top 16, tie priority by time. Verify every selected index set from its generator. Encoder and reader not called. No claim about measured physical runtimes or QA.",
+ "analysis":"Track gains, losses, hidden changes, and number of individual questions with more than one transition. For own and within-video average other-query retrieval, compare net changes 64->128 vs 128->192 to the randomized path. Test mean recall over all 127 interior counts relative to a uniform random subset of equal size; cluster by source video. No capacity chosen by maximizing scores. Report separately for both datasets."
+}

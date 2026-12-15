@@ -396,7 +396,8 @@ def supervise(out):
             alive=any(p.poll() is None for p in processes)
             state='running' if alive else 'complete' if report['complete'] and not report['scheduler_failure'] else 'failed'
             write(out/'queue_status.json',dict(state=state,controller_pid=os.getpid(),workers=statuses,effective_worker_count=len(rows),
-                allowed_gpu_indices=['0','1'],updated_at=now(),error=report['scheduler_failure']))
+                allowed_gpu_indices=read(out/'experiment.json').get('resource_policy',{}).get('preference',['0','1']),
+                updated_at=now(),error=report['scheduler_failure']))
             if not alive:return
             time.sleep(5)
 

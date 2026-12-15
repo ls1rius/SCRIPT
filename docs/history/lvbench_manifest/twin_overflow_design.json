@@ -1,0 +1,9 @@
+{
+ "trace":"workdirs/online-twin-lossless-20261213-r1",
+ "sha":"5dd470166b7112120633099a9fb182e3c805cee1acfe7508cd5ff138d2ff65ae",
+ "replay":"workdirs/online-twin-rgb-20261213-r1",
+ "replay_sha":"ec35827a82cdc78a5a6c29a242fc1a3a8086b3a2935f2df0c622214218d80298",
+ "scope":"Engineering follow-up on all 350 reused TwinPast pairs. Six branches of four pairs violate capacity under reversible green residual PNG. WebP tested on their archived readouts. No new data or compression optimality claim. Reprocess all arrivals using 209 predecoded full RGB streams and 141 re-decoded pairs.",
+ "storage":"Independent one-pass exact earliest 8 of spread16 using up to 14 live slots. Single 1580680 bytearray incl 8 byte counter, 20 byte header per live packet. New admissions use reversible green residual PNG. If over budget try replacing PNGs largest first, ties oldest, by bit-exact WebP of the recovered RGB, quality parameter 101. Keep smaller, stop on fit. PNG and WebP distinguished by signature. Only if still over budget drop chroma resolution on largest packets to 98784-byte I420 until fit. No future data, branch labels or score requests enter decisions. Scratch excluded. No speed claim. Full allocation bound remains valid independent of compressibility.",
+ "verification":"Verify each accepted lossless packet directly against the source or reconstructed RGB. Verify each prefix's required indices and addresses within hard bound, all saved timestamps and final readout pixels against the original E cache. Reproduce plain first codec lengths offline for every admission. Reuse E scores for bitwise-identical inputs only. Report worst occupancy, exception counts, number of WebP attempts, any I420 use, bytewise recoverability across all prefixes and final output. Do not present identical answers as independent experiments."
+}

@@ -1,0 +1,11 @@
+{
+  "version":"twinpast-order-fresh-v1",
+  "motivation":"The prior 209 interval-selected pairs gave 71 vs 60 for untimed natural early8 vs reversal of its interior. A clock-free order diagnostic never needs evidence intervals. Use every other pair and report interval availability separately.",
+  "selection":"Freeze the published metadata SHA256 and the three previous splits of 60 pilot, 120, and 89 IDs. Among the 81 unused IDs, take the first occurrence of each unseen normalized question in data.jsonl order, lowercased ASCII alphanumeric runs, excluding all prior questions. These 60 form the new primary population. The 21 repeats and the initial pilot of 60 (seen by 7B in other experiments) are secondary only. The pilot spread16 anchor is checked score by score. No model-dependent exclusions, missing evidence is not treated as zero coverage.",
+  "arms":["spread16","reverse","plain","plain_middle_rev","spread8","demand8"],
+  "inputs":"4 Hz before query, RGB336x196, fixed Qwen2.5-VL-7B and original letter prefix. spread16, reverse, spread8 and demand8 retain real timestamp slots, reverse changes only image order. For plain give the early 8 of spread16 with no clock or claim of chronology. plain_middle_rev reverses only slots 2..7 of these images. Reuse 8-slot greedy policy unchanged. No interval or answer access by the writer or selector.",
+  "primary":["plain","plain_middle_rev"],
+  "criterion":"Both branches correct using original labels. New 60 only. Net positive and two-sided paired exact binomial p < 0.05. Report failures and avoid claiming significance if unscored. Same reader, new questions and pairs, no guarantee of independent footage or benchmark sources.",
+  "secondary":[["spread16","reverse"],["demand8","spread8"],["spread16","spread8"]],
+  "pooled":"After completion report all 350 pair IDs, including repeats. These are descriptive aggregates. Check exact question-normalized cluster sensitivity. Also give separate cohorts. No new threshold selection."
+}

@@ -1,0 +1,8 @@
+{
+  "source": "workdirs/online-mix-cross-20261213-r1",
+  "scope": "Post hoc localization of mixed-read gains on known fixed-delay LVBench scores. New swaps unscored. Use all 275 E30 questions, the same questions at L600 as a timing control. Do not pool with jitter. Not a new holdout.",
+  "method": "Keep the same mixed readout with its eight protected top scores. In arm first only, replace index 161 with 162 if neither is protected, 161 is shown and 162 is absent. In arm second only, apply the same rule to 165 and 166 instead. Keep the remaining 15 images and true timestamps fixed. If blocked, reuse original score. Verify same rank and unique 16 images. Include blocked queries in the primary comparison.",
+  "geometry": "The early first change moves from E-1 to E. The early second change moves from E+3 to E+4. Both late changes happen far after E. This manipulates pixels and the corresponding timestamp jointly.",
+  "primary": "E30 change first minus second in loss of accuracy, equivalent to second minus first accuracy. Require positive, 95% video bootstrap lower limit above zero, two-sided video sign flip p below 0.05. Always report all single shifts and their counts.",
+  "secondary": "Both eligible only, L600 difference, early-minus-late, first versus original, residual early gain against global W32 and recent uniform. New forward passes only for changed inputs."
+}

@@ -1,0 +1,9 @@
+{
+  "id": "lvbench-untimed-capacity-32b-v1",
+  "small": "workdirs/online-untimed-capacity-20261213-r1",
+  "matched": "workdirs/online-lv-order-transfer-20261213-r1",
+  "scope": "All 1274 prior test questions from the same 83 videos. The 7B untimed totals are known (matched 528, small 449, rotated 449, middle reversal 540). Reader-size transfer on reused videos within the Qwen2.5-VL family, not an independent test sample.",
+  "design": "Qwen2.5-VL-32B-Instruct. No time labels or chronology statement. Use the exact 7B prompts and ordered JPEGs from the two frozen sources. Each question reads 16 images (1344 image tokens). Match using 192 stored slots, compare 16 stored slots and a within-video derangement of the 192 selections. Also reverse only middle 14 of matched. Freeze sources before scoring. Direct scores A-D without generation prefix. Recompute all 32B scores, repeat first call per shard.",
+  "primary": "Matched minus small AND matched minus rotated. For both require a positive lower 95 percent video bootstrap limit and two-sided whole-video sign-flip p below 0.05. Question weighting, 10000 draws, seed 1213. First letter for exact BF16 ties for comparability with 7B. All 24 common priority effects and FP32 output layer tie breaks are sensitivity checks. No stopping or subgroup selection.",
+  "secondary": "Matched minus middle reversal. Change of each paired effect from 7B to 32B. Report separate per-arm totals and cluster intervals. A capacity contrast bundles selection and storage, the rotated contrast controls the image-list multiset, reversal tests one presentation perturbation only."
+}

@@ -1,0 +1,3 @@
+{
+ "scope":"Post hoc attribution after observing 221 vs 153 top-1 hits. Reuse same local human narration, 90 streams and 1253 observed validation queries. Replay all admitted events and fixed 1 KiB. Isolate encoding effects as a 2x2 on normalized sorted unique Porter terms (literal with original 2-byte length vs dictionary, absolute uint16 vs delta varint), all with zlib level one. Include baseline unaltered UTF-8. No claims of best possible compression. Verify every final state vs earlier raw and delta dictionary. Compare scores to retaining the full stream and a matched common suffix under the same exact lexical scoring. Analyze hits lost and gained before making claims."
+}

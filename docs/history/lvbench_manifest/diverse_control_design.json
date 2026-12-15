@@ -1,0 +1,6 @@
+{
+ "source":"workdirs/online-diverse-read-20261213-r1",
+ "sha":"861859e1b3496955cb8592d172b58b878621d65a7e851c00e8af1ef42484543c",
+ "scope":"Post-hoc mechanism check after NLQ +20/444 but LV +5/1089 and a visual permutation was nearly as good on both. Not a new validation set. Keep fixed strength 4. Do not launch QA on controls.",
+ "controls":"Independent per-step Schur complement solve verifies all 32 hybrid choices (including unlabeled). Use identical times, scores, raw keys, sigma and strength, but replace the visual Gram by I (weaker temporal penalty), by an equicorrelation matrix with the original mean off-diagonal cosine, and by 32 permutations of visual features across time with seeds 1213 through 1244, per-clip SHA-derived. Compute video-cluster intervals for hybrid minus each deterministic control and minus mean over permutations at 16. Permutation outcomes are repeated controls, not extra observations. Report counts with exactly one and multiple stored targets. A visual alignment claim needs both deterministic controls and the permutation mean beaten on both datasets. Report all outcomes."
+}

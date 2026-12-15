@@ -1,0 +1,14 @@
+{
+ "source":"workdirs/online-index-route-20261213-r1",
+ "design":"1631a1ee5bdd552d6c0f1be6456a3afe3aa8dc19c85d869cd07686cb3f3adb39",
+ "frozen":"f499db0d2af003f87885980de278dd66659262842e736e97a5dad2d149fd700e",
+ "labels":"workdirs/online-cell-capacity-20261213-r1/locations.json",
+ "labels_sha":"d227ab1da88c41138ccbd75bba82d706e84bab879f145f996f51fb1a95bd068d",
+ "center":"workdirs/online-query-center-20261213-r1",
+ "readouts":{"lv":"2ff071d532bcb8892bf805c166ea9a369e89d397a87755ece139cad34b064b1f","nlq":"72533913f3bd17eacfe1dfe5949c0de0cf74de9091cdb7615efc7d80601cee59"},
+ "scope":"After seeing aggregate raw, center and hybrid own and donor hit rates on reused LVBench and NLQ. No individual answers used to select pairs. No inspection of new QA comparison outcomes. Offline localization and evidence intervention, not deployment.",
+ "retrieval":"All unordered pairs of labeled non-clock questions in the same bank with disjoint annotated intervals. At 16 frames, count both correct lists hitting both respective spans with neither cross-hit, the inverse, and their signed difference. Compare hybrid and centered to raw using all pairs, clustered by source video. Also report change in own vs all other lists (target-weighted) and expected hit for a uniformly placed contiguous block of same stored slot count, with video bootstrap. Descriptive only.",
+ "selection":"LVBench raw K non-clock pairs only. Require disjoint spans, both hit own spans and neither hits the other's span, identical positive in-span counts m. Maximum cardinality disjoint matching by bank. To break ties maximize sum of unique edge powers of two in SHA256 order using salt paired1213, deterministic. All matched pairs. No tuning or sample size cutoff.",
+ "intervention":"Untimed 7B. Factorially assign m in-span images and remaining 16-m context images either from own or partner. Sort all by time. Keep prompts unchanged. Within each pair every condition uses the same multiset of pictures. Reuse original baseline scores from verified KN, three other inputs per question, two score anchors. Record whether hits move position. Uses time annotations only offline. The same-video partner changes content as well as relevance.",
+ "primary":"7B accuracy effect of the annotated subset averaged over both context assignments, ((own-own - other-own) + (own-other - other-other))/2, order is target then context. Average 24 common tie priorities within question, bootstrap by video seed1213 10000 draws lower 95% >0 AND exact two-sided video sign p<.05. Secondary context effect, interaction, full swap, both questions correct under common priority, single-hit pairs and BF16/projection sensitivity. If primary passes, queue same 32B intervention after its parent owns are ready. No claim about unselected questions or new videos."
+}

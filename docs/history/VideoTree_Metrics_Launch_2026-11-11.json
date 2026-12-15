@@ -1,0 +1,162 @@
+{
+  "at": "2026-11-11T13:39:20.210479+08:00",
+  "user_request": "补测VideoTree token与耗时等缺失指标，并与Q4/Q4+/Q5/Q5+比较",
+  "root": "/mnt/ssd2/hli/work/workdirs/VideoAgent/VideoTree-metrics-500-20261111-r2",
+  "state": "running",
+  "controller_pid": 3845549,
+  "worker_pid": 3845823,
+  "allowed_gpu_indices": [
+    "2"
+  ],
+  "maximum_model_workers": 1,
+  "planned": 500,
+  "cohort": "Original300 + remaining200, exact same IDs/order/options as archived VideoTree and Q4-500",
+  "measurements": [
+    "actual total input/output tokens including scoring retries",
+    "final QA input/output tokens",
+    "final QA forward and generation seconds",
+    "width/depth/QA processing seconds",
+    "per-question wall seconds",
+    "setup and functional-gate cost separately"
+  ],
+  "historical_results_replaced": false,
+  "historical_videotree_correct_300": 189,
+  "historical_videotree_correct_500": 304,
+  "setup": {
+    "at": "2026-11-11T13:36:55.643017+08:00",
+    "model_load_and_pool_seconds": 5.776113919913769,
+    "physical_pool": {
+      "capacity_mib": 38912,
+      "reserved_bytes": 40802189312,
+      "live_bytes": 16584369664,
+      "peak_live_bytes": 16584369664,
+      "release_policy": "worker_process_exit"
+    },
+    "model": "/mnt/ssd2/hli/work/checkpoints/Qwen/Qwen2.5-VL-7B-Instruct",
+    "pid": 3845823,
+    "torch_version": "2.13.0+cu130",
+    "cuda_version": "13.0"
+  },
+  "functional_gate": {
+    "at": "2026-11-11T13:37:00.000975+08:00",
+    "passed": true,
+    "checks": {
+      "original_prediction_equal": true,
+      "raw_text_equal": true,
+      "input_tokens_equal": true,
+      "output_tokens_equal": true,
+      "original_prompt_equal": true,
+      "all_generation_tokens_recorded": true,
+      "no_label_used": true,
+      "selected_valid": true
+    },
+    "processing_seconds": 3.4866945035755634,
+    "reference_seconds": 0.861769288778305,
+    "gate_wall_seconds": 4.354120161384344,
+    "accuracy_used_for_gate": false,
+    "token_totals": {
+      "forward_calls": 2,
+      "generation_calls": 2,
+      "input_tokens": 870,
+      "output_tokens": 87,
+      "output_tokens_complete": true,
+      "generation_seconds": 3.282125987112522,
+      "forward_seconds": 3.2912645302712917,
+      "parser_error_calls": 0
+    }
+  },
+  "cpu_tests": {
+    "at": "2026-11-11T13:36:04.198523+08:00",
+    "passed": true,
+    "tests": 14,
+    "command": "python -m unittest tests.test_videotree_measurement tests.test_gpu_shared_queue",
+    "environment": "/mnt/ssd2/hli/work/miniconda3/envs/vts",
+    "protected_files": 15,
+    "q6_remains_paused": true
+  },
+  "first_formal_audit": {
+    "at": "2026-11-11T13:38:12.014621+08:00",
+    "passed": true,
+    "questions": {
+      "dfb6c468-e124-40f6-9c4e-c13ee45a2ad9": {
+        "input_totals_equal": true,
+        "output_totals_equal": true,
+        "qa_inputs_equal": true,
+        "selected_equal": true,
+        "exact_token_ids": true,
+        "raw_decodes_equal": true
+      },
+      "6472e377-b65c-461a-a750-9b28a673dc86": {
+        "input_totals_equal": true,
+        "output_totals_equal": true,
+        "qa_inputs_equal": true,
+        "selected_equal": true,
+        "exact_token_ids": true,
+        "raw_decodes_equal": true
+      },
+      "c5004075-e154-4bb8-baea-e41915190319": {
+        "input_totals_equal": true,
+        "output_totals_equal": true,
+        "qa_inputs_equal": true,
+        "selected_equal": true,
+        "exact_token_ids": true,
+        "raw_decodes_equal": true
+      },
+      "e9322513-15b2-4b89-8ddb-7d1432beb8a1": {
+        "input_totals_equal": true,
+        "output_totals_equal": true,
+        "qa_inputs_equal": true,
+        "selected_equal": true,
+        "exact_token_ids": true,
+        "raw_decodes_equal": true
+      }
+    },
+    "protected_hashes_unchanged": true,
+    "q6_stage": "paused_by_user",
+    "scope": "First4 real questions; CPU retokenization only, no repeated inference"
+  },
+  "progress_snapshot": {
+    "planned": 500,
+    "completed": 25,
+    "successful": 25,
+    "errors": 0,
+    "correct": 16,
+    "complete": false,
+    "accuracy_among_completed": 0.64,
+    "accuracy": null,
+    "mean_input_tokens": 3147.96,
+    "mean_output_tokens": 181.8,
+    "mean_processing_seconds": 5.245735529363156,
+    "mean_case_wall_seconds": 5.246252365112305,
+    "final_qa_attempts": 25,
+    "successful_final_qa": 25,
+    "mean_final_qa_input_tokens": 2274.48,
+    "mean_final_qa_output_tokens": 74.76,
+    "mean_final_qa_seconds": 2.2549841664731503,
+    "mean_final_qa_generation_seconds": 2.251018772274256,
+    "mean_width_seconds": 2.9814757888019083,
+    "total_input_tokens": 78699,
+    "total_output_tokens": 4545,
+    "tokens_complete": true,
+    "mean_depth_seconds": 0.008525969237089157,
+    "parser_fallbacks": 0
+  },
+  "frozen_manifest_sha256": "3fea0b5a1024502bdf70ec91c31c5923bc945cc232a6cd140994b4c399301273",
+  "protected_files": 15,
+  "q6_state": "paused_by_user",
+  "q6_resumed": false,
+  "preparation_failure": {
+    "root": "VideoTree-metrics-500-20261111-r1",
+    "error": "Initial empty-report mean attempted on generator; fixed and newly frozen in r2",
+    "gpu_models": 0,
+    "formal_calls": 0,
+    "preserved": true
+  },
+  "limitations": [
+    "New measurements/answers are a new reproduction; do not attach token/time values to historical304/500 as though collected then.",
+    "GPU2 is shared with another project; no controlled speed ratio claim.",
+    "Original captions and EVA features reused; their generation cost is unavailable and excluded.",
+    "Q5/Q5+ only have original300 development validation; remaining200 are their training questions."
+  ],
+  "automatic_completion": "Worker updates report after every question; writes complete after all500; parent exits and releases lease. No notifications or extra monitor."
+}

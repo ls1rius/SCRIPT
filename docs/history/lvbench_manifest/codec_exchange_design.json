@@ -1,0 +1,10 @@
+{
+ "source":"workdirs/online-codec-hit-20261213-r1",
+ "report_sha":"f196de442ce7c3bf97877ea291f391e6e18c7a1fc55061bc44c52f98917d30a3",
+ "cross_sha":"fdd764cfb1009e47faf2812b4205a48a90f7006113e6b2044925e66822ec9e11",
+ "exchange_sha":"64079ce1616a5690de58ce7b1b70a3ebaf78c20fb4038ff561f57a016d7e3c51",
+ "scope":"Exploratory follow-up after seeing both endpoint results on the same 83 LVBench videos. Offline interval diagnostic only. Registered before new forwards. Cases are all 122 own-list discordant questions in 59 videos. No QA labels used to generate views.",
+ "views":"Apply capacity_exchange.exchange(lowTimes,highTimes,interval) to form mt,mp,ht,hp. Both displays H and L use the exact same instants, sorted, untimed. Two independent anchors per reader. 16 frames, 1344 image tokens.",
+ "primary":"32B BF16 average (mt-mp+ht-hp)/2 over both displays. Success needs video bootstrap 95% lower bound >0 and exact two-sided sign-flip p<0.05 over video sums. 10000 bootstrap resamples. 24 common tie priorities and projected tie resolution reported.",
+ "secondary":"7B replication, H minus L display interaction, exact rank match subset (56), hit source split, background split, and additive decomposition into target vs rest of list. Descriptive only. No holdout, no claim that annotation defines all evidence."
+}

@@ -1,0 +1,6 @@
+{
+ "id":"mixed-key-batch-factorial-1",
+ "context":"Observed ordinary int8 singleton 519 vs mix6 batch-four 505 on the same 1274 questions. Both quantization and encoding batch changed. This is an exploratory decomposition with known diagonal results, without an independent test set or model tuning.",
+ "cells":"Encode all final survivor original packets 1 and 4 at a time with the previous CLIP, retain both standard int8 quantization and signed Hadamard 6-bit from each. Reproduce stored key8 and mix6-A codes and lists. Always display identical 4693-byte packets. The int8 batch-four cell is a diagnostic with privileged batching space, not a demonstrated 1 MiB online writer. Singleton mix6 is a valid memory but this is endpoint replay.",
+ "readout":"Use earlier frozen questions, prompts, CLIP text batches by video and direct 7B four-letter scoring. Reuse old scores only for identical question and selected time lists with identical pixels. Recompute all new inputs after reproducing a gate. Separate change to output due to batch at fixed codec and due to codec at fixed batch. Report 95 percent whole-video bootstrap intervals for both simple effects, averaged effects and interaction. Show tie-averaged credit. No superiority or noninferiority threshold. No clock shortcut."
+}

@@ -1,0 +1,9 @@
+{
+ "small":"workdirs/online-inverse-small-20261213-r1",
+ "small_sha":"01e0d2c07ac721a7ff719ce9ff0814832d5850b8c5b0e5f77c11812b6088ef02",
+ "large":"workdirs/online-inverse-donor-20261213-r1",
+ "large_report":"e6e5554766906a27dd86abcf3c4b9ede45b47d024bf3f39b34266526f8b732e1",
+ "scope":"Exploratory concordance, same 1274 questions. 32B and 7B forward known. Before 7B inverse report. Two readers share model lineage. Reusing data; no independent evidence claim.",
+ "question":"When compact 192 improves the matched vs donor difference over high 64, how much comes from flips on the same questions? For each assignment split mean net change across 7B and 32B into same-direction dual flip, one flip with other right both times, and one flip with other wrong both times. Opposite flips cancel. Evaluate joint success separately (both readers correct).",
+ "primary":"Joint success interaction on BF16. At each question subtract the mean over forward and inverse donor changes from the own change, then use 10000 video bootstrap draws, seed 1213, and exact video sign flip, positive lower 95 percent limit and p<0.05. Show own and donor components, joint flip tables, and projected ties as diagnostic. Joint success is not a deployable ensemble."
+}

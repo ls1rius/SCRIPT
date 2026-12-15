@@ -1,0 +1,9 @@
+{
+ "id":"gap-floor-qa-v1",
+ "audit":"workdirs/online-gap-floor-20261213-r1",
+ "selection_sha":"3f2ccfb148c09e9bbaf1d8c644b6289fedefe401f4d0d3b8fee32ae20fbece2f",
+ "motivation":"The geometric coverage constraint passed the predeclared localization comparison to the 64-slot anchor in both datasets. It did worse than global 192 on LVBench localization and better on NLQ. No access to new QA scores while defining the comparisons.",
+ "population":"Exploratory reuse of 1274 LVBench questions, including 12 without time annotations, same frozen timed 7B prompt, JPEGs and 1344 visual tokens per input. BF16 first-letter tie priority, all 24 common priorities as sensitivity. Keep timestamps aligned with shown images. No ranking input beyond query-specific CLIP scores, timestamps, arrival count and anchor positions.",
+ "conditions":"Reuse k16, k64, k192 and within-video rotated k192 scores, checking prompt and image lists. Add floor (coverage-preserving best single swaps), equal (same number of changed images with highest scores, unconstrained), rotated_floor (same exact donor as rotated k192). Repeat first k16 scores with and without the legacy prefix.",
+ "primary":"Floor minus global k192. To support a beneficial coverage constraint also require floor minus equal. Both must have a positive video-cluster 95 percent lower limit and two-sided whole-video sign flip p<.05. Also give floor minus k64, floor minus rotated_floor, change of matched minus rotated relative to k192, and separate clock/no-clock summaries. No claim of equivalence. Question-weighted resampling by video, 10000 draws, seed 1213."
+}

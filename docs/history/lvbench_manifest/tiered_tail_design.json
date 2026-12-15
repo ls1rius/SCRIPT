@@ -1,0 +1,8 @@
+{
+  "source":"workdirs/online-tail-trajectory-20261213-r1",
+  "scope":"Exploratory CPU replay of previously inspected 81 LVBench videos, 556 questions. No fresh holdout or answer inference. All arrival codes and lengths are from the causal writer. Only query the current resident records. Check transitions for every possible prefix in the traces.",
+  "methods":{"W32":[32],"tier":[8,8,16],"W8":[8],"W88":[88]},
+  "policy":"Take a dense tail per level. In the older prefix, transition from dispersed sites to recursion on the even substream when twice the remaining capacity has arrived. Each level doubles spacing. Tier uses the same total of 32 recent slots as W32 in long prefixes but spans about 88 s. W8 and W88 control for dense horizon and total span.",
+  "primary":"Tier minus W32 for global top-16 interval hit over uniform delays 0..600. Stable ties favor earlier times. Use CPU double for every method. Check W32 against archived GPU hits. Video bootstrap and paired two-sided sign flip. Do not infer QA gains.",
+  "diagnostics":"Report storage and hits separately for 0..7, 8..31, 32..87, 88..600, 600, half-life 30/120/300 s. Track maximum first-loss mass. A smaller peak need not imply improved performance."
+}

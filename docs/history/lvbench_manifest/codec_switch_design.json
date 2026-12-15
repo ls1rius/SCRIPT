@@ -1,0 +1,6 @@
+{
+ "source":"workdirs/online-codec-cross-20261213-r1",
+ "sha":"44f782a5afe5c1f65c2e67587412532fa43cdbd1bdcbdb6c35889ba0ea085691",
+ "scope":"Same 83 LVBench videos. Set before either cross summary. Diagonal and accuracy results of prior experiments known. Explore perturbation sensitivity separately from improvements. No new retrieval policy or confidence gating.",
+ "method":"For matched and rotated arms separately compute how often the argmax answer changes in HH vs LH and HL vs LL (selection only) and in HH vs HL and LH vs LL (display only). Average across the two levels of the unchanged factor. Compare selection minus display switching rate in percentage points using 10000 paired video cluster bootstrap draws and exact video sign test. Primary descriptive analysis 32B matched. Also give 7B and rotated results, ranges over all 24 common priority rules, changed answers among originally wrong and still wrong, and JS divergence of letter softmax distributions. Check every raw-score cell against the per-arm archived correctness for all priority rules; verify the number of changed time points is matched between own and donor within video. No reader competence claims from sensitivity. The perturbation magnitudes differ."
+}

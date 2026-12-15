@@ -1,0 +1,33 @@
+{
+  "date": "2026-11-12",
+  "user_instruction": "去123号卡上跑",
+  "interpretation": "GPU1, GPU2 and GPU3 authorized for the prepared reader replay; select one GPU because frozen experiment permits one model worker",
+  "root": "workdirs/Q4-reader-replay-500-20261112-r1",
+  "gpu": 1,
+  "controller_pid": 856083,
+  "worker_pid": 856253,
+  "resource": {
+    "shared_admission_mib": 24576,
+    "physical_pool_mib": 22528,
+    "stable_observations": 3,
+    "model_workers": 1
+  },
+  "frozen_verify_before_launch": true,
+  "functional_gate_passed": true,
+  "snapshot": {
+    "at": "2026-11-12T09:22+08:00",
+    "state": "running",
+    "completed_questions": 28,
+    "planned_questions": 500,
+    "failure_file_exists": false
+  },
+  "scope": "13 reader-only arms per question, 6500 final-reader calls planned; no filtering or source-generation rerun",
+  "accuracy_status": "No complete replay accuracy yet; inspect live report after completion",
+  "q6_status": "paused_by_user, not resumed",
+  "live_files": [
+    "workdirs/Q4-reader-replay-500-20261112-r1/queue_status.json",
+    "workdirs/Q4-reader-replay-500-20261112-r1/progress.json",
+    "workdirs/Q4-reader-replay-500-20261112-r1/report.json",
+    "workdirs/Q4-reader-replay-500-20261112-r1/failure.json"
+  ]
+}

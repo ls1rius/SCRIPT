@@ -1,0 +1,15 @@
+{
+  "study": "online-prefix-query-probe-1213",
+  "scope": "exploratory on previously read 19-video prefix pilot, 133 eligible paired stems",
+  "writer": "unchanged PooledKey8 with fixed groups of four. Check every original E30, S600 and L600 list against batch replay. Dump post-flush states for offline audit only.",
+  "queries": "E30, L600 and endpoint. Compare solo stem CLIP to same-video batch. All new selection rules use only the solo question and current 192 slots. No clock bypass. Split reported by explicit timestamps in stem.",
+  "variants": [
+    "solo stem cosine",
+    "subtract mean score of fixed generic text prompts from solo cosine",
+    "equal z-score mixture of solo and mean option cosine",
+    "equal z-score mixture of solo and spread across four per-option standardized cosine values",
+    "equal z-score mixture of solo and maximum per-option standardized cosine"
+  ],
+  "primary_screen": "late window hit gains over solo for stems without explicit clock. Also report early and endpoint as diagnostic. No claims of significance after selection.",
+  "stop": "No deployment rule may access the query schedule, restriction boundary, labels or any other questions. Check all previously chosen JPEGs byte for byte."
+}

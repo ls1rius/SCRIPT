@@ -1,0 +1,6 @@
+{
+  "id":"transfer-timing-1213",
+  "selection":"Take videos at ranks 14 and 15 by increasing number of arrivals then key among the 28, 2447 and 2449 arrivals with 14 eligible questions, three delays. No selection on frame sizes, pressure, answers or observed run times.",
+  "arms":"Immediate W8, longest W8 cap12, immediate W32, area W32 cap32. Hold a separate bank for each policy, process 20 chronological blocks per video on a single shared GPU, use same balanced four-order cycle as before. Reread exact same input packets, no on-demand access to earlier blocks. Warm up and synchronize at block and query boundaries. Compare all post-query and end bank hashes and chosen frame times with original replays. Check inputs against CPU simulation.",
+  "limit":"Packet to decoded top16 inclusive, no video decode, input preparation or final answer model. Per-query timing includes the deferred flush on the first question at that boundary. Report aggregate total times, by-video totals, query median and 95th percentile. This small shared-GPU benchmark does not estimate dedicated-service throughput."
+}

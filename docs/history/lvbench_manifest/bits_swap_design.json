@@ -1,0 +1,11 @@
+{
+ "trace":"workdirs/online-prefix-bits-20261213-r1",
+ "sha":"994b36f120203b3da71710cd4a25c3d1b9bca17fe4aa0b8b7cee8878d799eac4",
+ "qa":"workdirs/online-prefix-bits-qa-20261213-r1",
+ "qa_sha":"c2b59a700f9436a297a1dabb629041a93a627fef56937829d4e88d7c06b3aab5",
+ "prior":"workdirs/online-twin-capacity-order-20261213-r1",
+ "prior_report":"4a6af1f4c8c89155f047bc586c854a1c63666dfd94cea866e3057850c0b61fef",
+ "scope":"Offline, paired 7B diagnostic. Frozen after seeing pixel differences, before new 1 MiB QA outcomes. No deployment or confirmatory claim. Only all 19 affected pairs of 350 (23 positions). 3 of 14 pairs with identical raw readouts acquire differences from shared allocation. No answer labels used in interventions.",
+ "edits":"Within a pair, touch only raw-identical, pooled-different positions. S swaps the two rendered versions. C equalizes both to the lower precision, equivalent to dropping additional low bits on the finer rendered version. Preserve every raw-distinct position. Observe chronological N and reversed interior B, compare P and both edits using same branches. Include replicated E anchor. Reuse P for unchanged edits.",
+ "report":"For N and B count branch argmax flips and changed logit vectors relative to P, pair-correct under default and averaged 720 ties, assignment margin and paired totals in 19, 3 fully identical, and whole 350 by substitution. Equalized C must yield identical outputs for the 3, swapped S must simply reverse the P outputs. No p-value for this selected small sample."
+}

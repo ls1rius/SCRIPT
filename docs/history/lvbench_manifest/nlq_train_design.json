@@ -1,0 +1,8 @@
+{
+ "source":"workdirs/online-nlq-overlap-20261213-r1",
+ "val":"workdirs/online-nlq-transfer-20261213-r1",
+ "clip":"/mnt/ssd2/hli/work/checkpoints/openai--clip-vit-large-patch14",
+ "objective":"Build training-only cached score/key features for query-conditioned interval ranking. Same causal writer, 3 Hz, 180s, 540 arrivals, 1 MiB W8 with 192 keys. Questions at final prefix. Do not fit or scale features on the 444 val questions or LVBench.",
+ "cohort":"All 1067 complete NLQ train intervals in 261 unique local clips, 179 original videos. Input clocks use original absolute annotation seconds consistently with the validation run. Track discrepancies against relative annotations as a sensitivity check. No overlap allowed in source videos, file hashes or query IDs across splits.",
+ "runtime":"Independent three shards of 87 clips each. Record counts, hashes, size, CLIP scores and chronological top 16. Use the earlier Frozen run_nlq_transfer worker. Never place labels into the model job's case manifest."
+}

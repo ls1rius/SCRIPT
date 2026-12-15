@@ -1,0 +1,7 @@
+{
+ "exchange":"workdirs/online-capacity-exchange-20261213-r1",
+ "scope":"Observed 7B mean specific effect +5.46pp, newly retrieved group +1.15pp and displaced +16.35pp. Post-hoc reader subgroup contrast. Freeze before 32B outputs. No selection using predictions.",
+ "primary":"Compare displaced minus gained in the 32B T vs P effect averaged over backgrounds, all 183 items. Require 95% source video bootstrap lower >0 before describing direction as repeating; report same for 7B as discovery. No pooled independence. A positive difference alone does not show the displaced-frame subgroup has a positive level.",
+ "covariates":"Within the hit list rank all 16 by original CLIP query score with earlier timestamp tie break. For each question record mean T vs P rank and similarity difference, their average absolute rank distance, average distance between sorted times, distance of controls to annotated interval, number of targets, time width, display movement. Separate simultaneous position match, one-image, no clock and equal-or-better control rank. Check all four assignments against raw scores, reconstruct partitions and readout positions.",
+ "limitations":"Equal display position or stronger control-score subsets are descriptive. No observational adjustment establishes causation or use of an individual image in isolation."
+}

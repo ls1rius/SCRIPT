@@ -1,0 +1,9 @@
+{
+  "study": "workdirs/online-fresh-order-20261213-r1",
+  "untimed": "workdirs/online-untimed-20261213-r1",
+  "version": "twin-order-factor-v1",
+  "scope": "Exploratory decomposition of known natural versus interior reversal on all 350 TwinPast pairs. No held-out confirmation. Report old 209, fresh 60, additional 81 separately and pool all.",
+  "reader": "Same Qwen2.5-VL 7B, independent A/B inference, same 8 images, no timestamps, 672 image tokens. Fix first and last. Reuse natural N and both reversed B, replay first branch in each group. No annotation for ordering or scoring inputs.",
+  "primary": "Group interior six as three contiguous pairs. F reverses inside each block, R reverses block order only. Primary F minus R in both-branches-correct probability averaged over 720 common tie priorities. Cluster 10000 bootstrap samples by normalized question stem, seed 1213. Positive favors preserving block chronology under these interventions. No per-inversion or content-independent interpretation.",
+  "secondary": "Also group as two triples. Report block effect ((N-R)+(F-B))/2, local effect ((N-F)+(R-B))/2, interaction N-F-R+B and N-B. Report first-letter tie rule, range over priorities, and signed margin difference between A and B for their two correct answers. Unequal displacement, adjacency, and inversion counts. Both partitions share anchors and are dependent."
+}

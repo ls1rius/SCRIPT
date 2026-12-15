@@ -102,6 +102,11 @@ class LocalModels:
             if inputs.get('operation') not in OPS:
                 raise ValueError('Q4 transport requires a Q4 supported operation')
             return generate_batch(self, inputs)
+        if operation == 'u_independent_batch':
+            if inputs.get('operation') not in ('u_filter', 'u_score'):
+                raise ValueError('Unit transport only accepts the unit filter or unit scores')
+            from .o_batch_generation import generate_batch
+            return generate_batch(self, inputs)
         if operation == 'q3_independent_batch':
             from .q_repair import OPS
             from .o_batch_generation import generate_batch

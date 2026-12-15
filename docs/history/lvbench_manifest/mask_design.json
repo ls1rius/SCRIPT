@@ -1,0 +1,9 @@
+{
+  "version": "mask-1",
+  "population": "LVBench test batches 005-017, all 900 questions with half-open reference spans of 1-60 seconds. Prior timed capacity, order, surrounding and clock results known. At baseline 181 matched and 61 rotated selections contain exact frames, 706 and 532 contain a frame inside +/-120s. Intervention outputs unseen.",
+  "scope": "Privileged mechanism diagnostic. Original and donor queries use the target interval for masking, so the post-mask list multiset need not match across questions. A span need not be exhaustive evidence.",
+  "arms": "Retrieve 16 of 192 CLIP ranked images, earlier ties, sorted real times, 1344 visual tokens, same direct Qwen2.5-VL-7B reader. Archive original matched and within-video rotated query. Re-rank both after removing target interval only (exact), target expanded 120s each side (gap), or an equally long block of stored positions shifted +80 if start <80, else -80 (far). Rotation computed before subsetting. Equal number of eligible slots, not necessarily equal replacements.",
+  "primary": ["(far matched - far donor) - (gap matched - gap donor)", "gap matched - gap donor"],
+  "inference": "Question-weighted pp. Bootstrap whole videos 10000 times seed 1213, 97.5% marginal intervals for two primary contrasts with Bonferroni, lower limit >0 for support per contrast. Report two-sided exact video sign-flip as sensitivity. Original, exact, per-arm contrasts and clock strata exploratory.",
+  "parts": 3
+}

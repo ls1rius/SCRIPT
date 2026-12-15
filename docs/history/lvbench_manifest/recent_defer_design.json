@@ -1,0 +1,7 @@
+{
+  "id":"recent-deferred-encoding-1213",
+  "timing":"After the CPU count screen, during the original W8/W32 online runs and before delayed GPU replay. Exploratory exact computational reproduction, no selection by QA.",
+  "data":"Same 12 dense tapes, 54198 arrivals, 111 no-clock delayed questions. Same 232 query boundaries including end flushes and simultaneous triggers.",
+  "policy":"While either bytes or pending count would overflow after the current admission, prioritize pending frames that will enter the sparse prefix when leaving the recent queue. Ties by larger pending raw packet size, then latest. Encode four (pad last to four), always from the untouched admitted JPEG. Any query flushes all unencoded frames, then reads solo CLIP top-16. Pending cap 12 for W8, 32 for W32, using existing 24 byte bitmap and 4 byte counter. No future queries, data or labels. Policy chosen after 4 priority orders and 8 caps. Choices bound query work at 3 and 8 batches and are near the minimum observed input count for each reserve.",
+  "audit":"Check against real immediate W8 and W32 independently at all query and terminal boundaries. Require identical serialized post-flush states, selection times and all 192 scores. Compare measured calls to the CPU simulation. No new answer scoring when inputs match. Report peak persistent bytes after each call, image inputs including padding and maximum extra query batches. Temporary model scratch excluded. Counts are not speedups."
+}

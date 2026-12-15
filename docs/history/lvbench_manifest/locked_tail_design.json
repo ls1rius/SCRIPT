@@ -1,0 +1,8 @@
+{
+ "version":"locked-tail-v1",
+ "source":"workdirs/online-suffix-coverage-20261213-r1",
+ "sha":"415601cd878e33c52d9e91e2611ec96d28f72acd4c23290ea5be9abb41a4e609",
+ "context":"Exploratory mechanism check after observing identical recent lists in anchor, coordinate, and suffix for all W8 and W32. Hit labels known. Same source banks and scores. No QA or tuning.",
+ "selection":"Freeze all recent images selected by the original anchor. Fill remaining slots from all historical images by decreasing similarity, ties earlier first. No time coverage constraint. This is optimal total CLIP similarity at this fixed per-query tail count. Also compare constant recent quota 8 for W32, best scores within both periods. No access to future frames, interval or delay during selection.",
+ "readouts":"Compare suffix minus locked by video for 281 variable and 275 fixed W32 early and late, middle where available. Report W8 descriptively. Check if differences can arise exclusively on intervals outside dense tail. Verify locked scores >= suffix and global tail count <= locked on each prefix. Assess full-window violations for locked."
+}

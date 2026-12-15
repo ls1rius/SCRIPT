@@ -1,0 +1,10 @@
+{
+  "version":"lvbench-untimed-order-1213-v1",
+  "context":"Exploratory transfer from TwinPast, after the timed interior-reversal result and before LVBench untimed reader calls. Original direct timed high16 is already known. Same 20 development videos as read_resolution. No use of the 83 capacity-test videos.",
+  "population":"All 275 questions of the first 20 LVBench videos. Questions with explicit times stay in the main comparison. Secondary subsets from stems only using the fixed expression and the existing clock parser. Other secondary analyses by annotated task, reference storage and readout are descriptive.",
+  "temporal_pattern":"\\b(before|after|then|next|first|last|following|finally|earlier|later|sequence|order|beginning|end|start|initially|previous|subsequently|soon|prior)\\b",
+  "inputs":"192 slots, same CLIP top16, same RGB and 1344 visual tokens. Keep the prior high16 with original real times as an anchor. For the four new arms, drop numeric time tags and the chronological-order claim together. No question edits. Compare chronological RGB, reverse only slots 2..15 keeping both endpoints, reverse all, and CLIP relevance descending. Slot text constant for all untimed arms. Query order permutation must never depend on answers or time annotations.",
+  "primary":[["natural","middle_rev"]],
+  "secondary":[["natural","reverse"],["natural","ranked"],["high16","natural"]],
+  "criterion":"Replicate the same manipulation on further unseen videos only if the all-275 primary net is positive and lower bound > 0 with a paired whole-video bootstrap (10000 draws, seed 1213). Dropouts relative to original labels measure sensitivity to presentation order. No assumption that the labels apply to a physically reversed video."
+}

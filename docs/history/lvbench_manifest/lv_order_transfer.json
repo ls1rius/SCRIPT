@@ -1,0 +1,9 @@
+{
+ "id":"lvbench-order-transfer-1213-v1",
+ "prior":"Development (20 videos, 275 questions) gave 127 correct untimed in natural order, 112 untimed middle-reversed and 117 with original timestamps. These data informed selection. The transfer videos overlap the still-running capacity, context and change experiments. Baseline aggregate progress and some timed outcomes were known. No untimed interventions on transfer videos before this design.",
+ "population":"All 1274 questions of the 83 held-out video IDs from the capacity split. Wait for each direct-score batch to finish, then reuse its k192 selections and scores. Publish one combined report only after all pairs and anchors are complete. No selection by length, task, metadata availability, CLIP or previous answers.",
+ "inputs":"Identical 192-slot bank. Same 16 top query-only CLIP images, chronological k192 baseline high16 with original timing, untimed natural and untimed middle_rev (endpoint slots 1 and 16 fixed, reverse RGB at slots 2..15). Same direct A-D readout, 7B reader, 1344 visual tokens, unchanged questions and options. Removing timing also drops the explicit chronological order assertion, so the prompt-rate contrast must be interpreted jointly.",
+ "primary":[["natural","middle_rev"],["natural","high16"]],
+ "criterion":"Fixed sequence. Test the order contrast first. Only if positive net with lower endpoint above zero test the transfer of the prompt improvement with the same criterion. Two-sided question-weighted 95% percentile interval, resample whole video IDs 10000 times with seed 1213. Always report both. Secondary by cue, stem time relation, task, window hit, and direction of answer flips. No new threshold tuning.",
+ "limits":"A prediction change is measured against original labels, with no new labels for reordered inputs. This does not establish physical reverse reasoning. The same source videos or upstream data may appear in other benchmarks."
+}

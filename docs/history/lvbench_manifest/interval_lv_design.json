@@ -1,0 +1,8 @@
+{
+  "source":"workdirs/online-key8-20261213-r1",
+  "lengths":"workdirs/online-interval-read-20261213-r1",
+  "purpose":"Direct transfer of the NLQ training-set slot-length prior and the identical interval optimizer to the available LVBench W0 192-slot endpoint. Use 8-bit keys and archived question-only CLIP scores. Only the new readout is untested.",
+  "cohort":"All 1096 non-clock questions for potential QA. For retrieval comparisons keep every non-clock question with valid nonempty bounds, even if never stored. Keep all windows, separately describe duration <=60 s. No test label model fitting.",
+  "primary":"Top 16 exact interval hit, DP minus global, per source video two-sided sign flip p below .05 with positive 95% bootstrap lower limit. Primary restricted to valid non-clock intervals. Secondary comparisons to radius-two NMS, marginal score, fixed blind DP and center-of-stratum.",
+  "decision":"If primary passes, evaluate paired QA on all 1096 non-clock questions. Otherwise record a localization-only result and diagnose potential resolution mismatch before new VLM runs. Same 16 image read budget. No pooling across datasets."
+}

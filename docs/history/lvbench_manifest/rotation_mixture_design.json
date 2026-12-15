@@ -1,0 +1,9 @@
+{
+ "source":"workdirs/online-inverse-donor-20261213-r1",
+ "sha":"9ab45cf62fe8070dc53caca07168cdee8e62689e3cb621809ae9bd48b949a631",
+ "labels":"workdirs/online-cell-capacity-20261213-r1/locations.json",
+ "labels_sha":"d227ab1da88c41138ccbd75bba82d706e84bab879f145f996f51fb1a95bd068d",
+ "scope":"Condition on 83 reused LVBench videos, 32B, 1274 questions. Follow-up after observing the forward rotation, recorded while inverse scoring was still running and before its summary. Each video has two alternate cyclic permutations. No extrapolation to all donors or external videos. No new model calls.",
+ "assignment":"Independently choose forward or backward orientation per video with equal probability. A single direction shared by both capacity settings, all questions and both tie versions within each video. Exact integer convolution over all 2^83 direction vectors for the capacity-by-matching interaction, donors-only capacity difference, own minus donor advantage at each capacity. Summarize mean, support, central 95%, positive fraction, all-forward and all-back. These are allocation sensitivities, not confidence intervals or evidence from additional trials.",
+ "symmetric":"Each cycle edge u->v has both crossed readouts. Compare sum of two own answers to sum of crossed answers for each capacity, average over both sides. Verify equivalent to mean over two global directions. For each side measure whether each list hits the side's own annotated time interval for both archives. Group the mean interaction by neither side hits in any condition, all hit, mixed, or any annotation missing. Group by change of the sum of own hits minus crossed hits. Edges overlap and are not statistical units. Reconstruct time lists only via the verified inputs, check forward and backward identities. No causal or extra significance test."
+}

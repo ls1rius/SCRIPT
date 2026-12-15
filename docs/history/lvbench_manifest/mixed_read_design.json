@@ -1,0 +1,9 @@
+{
+  "source": "workdirs/online-jitter-20261213-r1",
+  "gate": "workdirs/online-age-route-20261213-r1",
+  "scope": "Exploratory follow-up on the same 843 known trials. The new mixed reader scores have not been computed. Delays use annotations, the selector has no access to them.",
+  "hypothesis": "A partial shift to recent context retains semantic evidence when recency is hard to predict.",
+  "method": "Keep the top 8 global stem scores. Split the latest 32 into eight consecutive 4-image bins. In each bin take the image nearest its center not already selected, earlier on ties. If a bin is exhausted, fill remaining slots by global rank from the remaining recent 32. Sort the 16 unique images by time. Same Qwen2.5-VL-7B and 1344 image tokens.",
+  "primary": "If frozen age router >=0.5, use mix; otherwise use W32 global. Compare against always W32 global on all 843 paired trials. Report 95% bootstrap and two-sided video sign flip. 171 switches frozen. No claims of independent replication.",
+  "secondary": "Always mix, previous hard route and W8 global. Count coverage, overlap, QA, tie credit, subgroup by delay and switch, and contrast against hard route. All conditions use a single reader call. Reuse archived exact prompt/image sequences without rerunning them."
+}

@@ -1,0 +1,7 @@
+{
+ "source":"workdirs/online-prefix-credits-20261213-r1",
+ "reader":"workdirs/online-quality-scale-32b-20261213-r1",
+ "scope":"Sensitivity analysis, same 1096 non-clock LVBench questions and three 192-slot quality allocations. 7B primary outcomes known, 32B outcome not yet aggregated. Do not replace primary BF16 results. No prompt, choice order or visual input changes.",
+ "rules":"Check all 24 fixed priorities for breaking exact top ties. Mean over priorities equals fractional credit for each tied maximum. Separate strict top-1 and cases tied in either arm. Also recompute the final four output layer dot products in FP32 only for exact top ties and use solely to break the tie. Require original image hashes, prompt, time, tie sets, and max score drift <=0.05. Use identical priority for both sides. Analyze 7B and 32B separately.",
+ "diagnostics":"Compare targeted minus uniform and targeted minus greedy. Video clustered resampling and paired sign flips. Compare correct-option probability among A-D and correct-answer margin to best rival as descriptive continuous effects. Reuse final-layer replay for identical visual inputs within the same question and reader."
+}

@@ -1,0 +1,10 @@
+{
+ "mid":"workdirs/online-mid-capacity-20261213-r1",
+ "mid_sha":"9c2289aa7d7a70533f3b7829e47a45c714bf634d677c53f9d52d6067e0f18ef6",
+ "low":"workdirs/online-eva-compact-20261213-r1",
+ "low_sha":"b9149f760fd1d2b76867d828d3ac20d607f08389ed546cb4eaa85a5c8050a7f4",
+ "standalone":"workdirs/online-k64-recheck-20261213-r1/gpu",
+ "scope":"Follow-up on same LVBench 83 videos and 1274 questions. Full-quality 32B 192 vs 64 and paired advantage both positive, 7B not established. Timed 7B compact comparisons already known. Untimed equal total budget test. Never claim new data or independent model families.",
+ "protocol":"Common budget 1048580 bytes including four-byte counter. Raw 64 stores 64 x 16384; compact 192 stores 192 x 5461 plus counter =1048516, no persistent keys. Query-only CLIP-L top16 from each archive independently, earlier time wins ties, retain true chronology, no explicit timestamps or order hint in prompt. Same within-video donor rotation. Match existing untimed raw 64 QA and 192 controls, verify 64 standalone and 192 compact score files. First control per shard uses a separate 64 bank; each real question gets only the compact bank, 16 images and 1344 image tokens. Reference 192 high quality uses three times the 64 image payload.",
+ "main":"32B compact192 minus raw64 and its change of matched-minus-rotated advantage. Require positive net with cluster percentile 95% lower bound >0 and exact two-sided video sign flip p<.05 on both. 10000 bootstrap replicates with seed 1213. Separate 7B replication. BF16 first maximum, 24 global tie priorities and FP32 projection for ties. Secondary compare compact192 vs raw192 for accuracy and matching change, plus interaction with reader size. No equivalence claim. Compression changes visual evidence and retrieval. Query compute is higher at 192."
+}

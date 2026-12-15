@@ -1,0 +1,7 @@
+{
+ "source":"workdirs/online-double-grid-20261213-r1",
+ "motivation":"JPEG 384 at 1 MiB lost 67 QA against normal 192 despite better temporal coverage. Change only the retained image codec. The higher-budget 384 QA aggregate is still unknown at design time. Exploratory follow-up on same videos.",
+ "capacity":"Same 384 x 2730 + 4 bytes. Codes and timestamps exactly from the checked 384 stream. Encode incoming original JPEG pixels independently with WebP method 3, first quality that fits, in order 75/50/35/23/14/8/4/1. If none fits at 336x196, retry at 252x147, 168x98, 84x49 and 1x1. Read with bicubic resizing to 336x196. The 192 subset gets exactly its own images and archived keys. Reconstruct every slot even if never selected. Measure encoding overhead outside model cost.",
+ "primary":"QA WebP384 minus normal JPEG192 for 1096 non-clock questions on previously analyzed LVBench cohort. Same 16 selections per arm as JPEG counterpart. Positive if paired bootstrap 95% CI excludes zero in the positive direction with exact two-sided video sign flip p<.05. Report separately if unable to show advantage, no equivalence claim.",
+ "secondary":"WebP384 minus low JPEG384 at identical bytes and times. WebP384 minus WebP192 for density. WebP192 minus normal JPEG192. PSNR using pooled RGB MSE on the same 15936 reference images. Compare short question counts, do not select codec parameters by QA."
+}

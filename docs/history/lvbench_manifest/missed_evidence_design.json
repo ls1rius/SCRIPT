@@ -1,0 +1,10 @@
+{
+ "source":"workdirs/online-index-route-20261213-r1",
+ "design":"1631a1ee5bdd552d6c0f1be6456a3afe3aa8dc19c85d869cd07686cb3f3adb39",
+ "frozen":"f499db0d2af003f87885980de278dd66659262842e736e97a5dad2d149fd700e",
+ "labels":"workdirs/online-cell-capacity-20261213-r1/locations.json",
+ "labels_sha":"d227ab1da88c41138ccbd75bba82d706e84bab879f145f996f51fb1a95bd068d",
+ "scope":"Offline 7B oracle intervention on the 296 LVBench no-clock questions where indexed 192 stores an annotated frame but retrieval misses all. Count and archive-level coverage already known; no individual new K scores consulted. Same videos as earlier studies. Diagnostic only, annotations needed; not an online QA score or a ceiling.",
+ "arms":"Keep original K16 baseline and remove its lowest-ranked image (later timestamp loses ties), holding the other 15 fixed. T inserts the highest scoring stored annotated frame (tie earlier). P inserts a non-selected outside frame minimizing absolute difference in chronological insertion position from T, then absolute CLIP score gap, then temporal distance and timestamp. Chronological displays without timestamps, identical prompts, 1344 tokens. Only original K bank used. Verify baseline with independent own outputs once available.",
+ "primary":"7B T-P over all 296, 24 common tie priorities averaged per question. Require positive 95% lower limit from 10000 video draws seed 1213 and exact two-sided video sign p<.05. Descriptive T-original, P-original, exact-position subset, short intervals <=60s, single stored target, default and FP tie checks. Do not infer deployment benefit from this oracle test."
+}

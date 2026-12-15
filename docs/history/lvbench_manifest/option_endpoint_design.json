@@ -1,0 +1,8 @@
+{
+  "id":"LVBench endpoint option dispersion transfer",
+  "timing":"After pilot 101 paired questions and 174 replica retrieval results, before inspection of replica QA. No use of the max variant despite some higher replica retrieval results. Keep the originally selected dispersion rule unchanged.",
+  "data":"Remove all 40 pilot and replica videos from the 83 existing LVBench capacity evaluation videos. In the remaining 43 videos (678 questions) evaluate all 583 stems without a clock. Existing endpoint stem performance known. New option rankings and answers unseen.",
+  "bank":"Use already verified singleton INT8 Key8 endpoint 192 slots in one MiB, 16 real displayed timestamps, no clock bypass. This is endpoint transfer to a different existing encoder batch shape and timing distribution, not a new dense stream test. Both methods must use the same bank.",
+  "ranking":"Same solo, spread, offset as prefix_options_design. Each stem encoded alone. Canonical sorted answer options encoded separately. No access to annotation windows, answer keys or other questions for ranking. Check the archived batch-stem top16 before testing. Retain prompt, chronological images, Qwen2.5 VL 7B ABCD, 1344 image tokens.",
+  "analysis":"Single primary contrast is spread minus solo answer accuracy on 583 questions. Percentile bootstrap by whole video, 10000 draws seed 1213, question weighted 95 percent CI, lower bound above zero for gain. Offset, tie sensitivity and hits over the 580 annotated intervals secondary. No pooling with previous cohorts."
+}

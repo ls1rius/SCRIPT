@@ -1,0 +1,5 @@
+{
+ "id":"batch-factor-tie-and-clock-1",
+ "scope":"Exploratory timing shortcut and tie analysis set down before all reader shards completed. Earlier diagonal results known. No new thresholds.",
+ "protocol":"Recompute metrics on direct scores using fixed global tie priorities. Check attribution by averaged simple effects and report range across all 24 priorities. Separately reuse the previous clock-only results for identical 4693-byte packets and the same 178 explicit-time questions, otherwise use semantic predictions. Compare routed batch-four int8 to singleton int8 and to 5461-byte compact scan with same clock shortcut on 1274. Use descriptive paired video intervals."
+}

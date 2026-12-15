@@ -1,0 +1,10 @@
+{
+ "train":"workdirs/online-nlq-train-20261213-r1",
+ "val":"workdirs/online-nlq-transfer-20261213-r1",
+ "lv":"workdirs/online-interval-lv-20261213-r1",
+ "scope":"First learned slot ranker. Known base hit rates, no feature/parameter tuning on validation samples. 192 keys stored in the same memory budget. Fit once on 1067 NLQ train labels minus uncaptured targets only. Never use other questions during inference. No frame re-encoding or VLM calls in localization.",
+ "features":"Within a bank of quantized visual keys, compute per-slot query z, query z squared, query z of immediate temporal neighbors (mean excluding self), query z of 8 most similar visual neighbors outside +/-2 positions (mean), mean cosine to all other keys (within-video z), mean cosine to temporal neighbors (within-video z), mean cosine to those 8 other visual neighbors (within-video z), interactions of query z with the last three features. No absolute timestamps. Only query z is used for raw ranking.",
+ "fit":"Uniform target distribution over in-window slots. Minimize query-averaged softmax cross entropy plus 0.01/2 times squared coefficient norm. Fixed L-BFGS with analytic gradient, no early selection, ten global parameters. Use direct top16 learned score for primary. Secondary controls: query z plus its square and temporal-neighbor mean only, and raw/learned radius-2 NMS. Earlier time breaks ties.",
+ "primary":"NLQ val hit learned minus raw on all 444. Transfer condition: LVBench endpoint 1089 with no explicit clock, learned minus raw. Sign flip by original video and 95% bootstrap CI. Require lower bound >0 and two-sided p<.05 on both to initiate 1096-question QA replication. Report negative outcomes. Also MRR and recall versus read count 1/4/8/16/32. Do not use label-derived selection at test.",
+ "sensitivity":"Check the training labels against relative annotation clocks. If differences change frame membership, refit once using the alternative labels and report how often top16 changes, do not choose the better fit."
+}

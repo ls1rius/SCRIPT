@@ -1,0 +1,8 @@
+{
+  "source":"workdirs/online-interval-lv-20261213-r1",
+  "labels":"workdirs/online-nlq-overlap-20261213-r1",
+  "scope":"Post hoc LVBench resolution mismatch diagnostic on all 1089 previously evaluated non-clock questions with a valid interval. No search, no new reader inference. Jittered versus regular time grids are not randomized.",
+  "policy":"Use empirical durations in seconds from 1067 NLQ training annotations with uniform continuous start over [0,T-duration], T=number of one-Hz arrivals. Use actual timestamps of the 192 slots. Condition on one or more observed slots. Keep identical standardized anchor likelihood, mean over covered positions and exact 16-point optimization.",
+  "primary":"Compare time-aware DP versus slot-count DP on the 1089 queries, video-level percentile bootstrap and two-sided sign flip. Must also beat direct raw CLIP by these same criteria before any QA. Additional scale-only control uses the population distribution of nonempty slot lengths per video but ignores the varying geometry along that video.",
+  "secondary":"Exact hit with raw, slot, scale-only, time priors, NMS and no-query time prior. Include the previously observed zero, one, 2-3, 4+ positive-slot groups. These groups are evaluation only. Do not use test labels for retrieval."
+}

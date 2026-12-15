@@ -1,0 +1,7 @@
+{
+ "source":"workdirs/online-prefix-credits-20261213-r1",
+ "motivation":"The inspected 7B sample had 479 adaptive vs 469 uniform vs 467 greedy, neither paired comparison significant. Replicate the identical inputs on another reader size without selecting subsets or changing storage. Same videos and model family, not an independent sample.",
+ "reader":"Qwen2.5-VL-32B-Instruct bfloat16 SDPA direct letter A-D scores. All 1096 non-clock questions. Exact same 16 chronological images and prompts as 7B, 1344 visual tokens. Use uniform, targeted single-image and greedy single-image. Never reuse smaller reader answers. Reuse within 32B only for identical RGB plus prompt and times. Gate repeated first uniform scoring per shard and check choice tokenizer, budgets, finite outputs.",
+ "primary":"32B targeted QA minus uniform. Require positive video-cluster bootstrap 95% lower bound and two-sided sign-flip p<.05. Also need benefit vs greedy by the same conditions to attribute success to demand targeting. No rescue by pooling models.",
+ "secondary":"Greedy vs uniform; paired change in targeted-minus-uniform effect from 7B to 32B and per-arm model scale effect. Also 754 short subset. Missing time annotations included in overall QA."
+}

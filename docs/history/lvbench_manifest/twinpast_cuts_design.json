@@ -1,0 +1,7 @@
+{
+  "version":"automatic-cuts-1213-v1",
+  "context":"Exploratory follow-up after both privileged stream results. No changes to locked order or capacity comparisons.",
+  "development":"120 pairs. Pooled exact join F1 for all-A and all-B hash streams. Previous-to-current 64-bin RGB histogram TV >= 0.40. Min 16 samples between starts; max 192 segments. Secondary TV >= 0.55 minimizes absolute segment count error in calibration.",
+  "evaluation":"For each cyclic position, all A context, substitute only the target branch. Same 192 slots and episode allocation, no forced cuts at joins. Compute A and B segment lengths independently. Use reversed detected length lists only for an offline placement control.",
+  "primary":"Across the 89 pairs, mean number per rotation where common retained timestamps with an actual JPEG pixel difference cover all annotated intervals on both branches. Compare F1-calibrated cuts with spread, regular40 and reversed length control. Report own-side coverage and mismatched timelines separately. No QA claim."
+}

@@ -1,0 +1,10 @@
+{
+ "version":"lvbench-context-without-target-1213-v1",
+ "context":"Exploratory diagnostic on 181 valid windows <=60 s of the first 20 videos. The 16 closest stored images to the annotated midpoint scored 91, global top16 scored 73. Among 82 with no exact stored frame they scored 43 and 37. The 59 single-frame restorations have also been examined. No new reader results were seen for these deletion conditions.",
+ "question":"Does any nearby visual information help after removing every frame in the reference interval? Within a nearby readout, do the annotated frames themselves help more than an equal count of neighboring frames?",
+ "design":"All arms are 16 images at 84 visual tokens, from the 192 slots. The near arm takes the 16 nearest to the half-open interval midpoint, earlier first on ties, shown in true time order. Define h as the number of stored frames in the interval. Context arm drops all h exact frames and replaces them by the next h closest outside the original 16. Matched arm keeps all h and drops the h closest non-interval frames within the near arm, using exactly the same replacements. All three have true clocks. For h=0 they coincide. Far uses the near arm shifted by 88 grid slots in the direction with room, no overlap with any near or replacement frame, and shows the context arm timestamps. A secondary far-true arm uses the same far RGB with the actual times.",
+ "primary":[["context","far"],["matched","context"]],
+ "populations":["all 181","99 with h>0"],
+ "secondary":[["context","far_true"],["near","top"],["near","context"],["near","matched"],["context","top"]],
+ "analysis":"Report two paired contrasts separately. Use whole-video bootstrap with 10000 draws and seed 1213, Bonferroni-adjusted equal-tail 97.5% intervals for the two main contrasts. Only a positive net and a lower limit above zero support each respective claim. Report all subgroup results descriptively. Fixed-clock far may conflict with visible time and matched deletion changes which timestamps are present. All interventions use privileged intervals and cannot serve as inference methods. No optimization on held-out labels."
+}

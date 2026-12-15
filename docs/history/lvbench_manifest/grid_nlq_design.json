@@ -1,0 +1,7 @@
+{
+ "train":"workdirs/online-nlq-train-20261213-r1",
+ "validation":"workdirs/online-grid-path-20261213-r1",
+ "motivation":"After inspecting 429 NLQ validation questions with donors: actual 128 candidates produced 258 hits vs 245 with 192. On a video-disjoint NLQ train subset cached for an earlier ranker, evaluate the same rule with the original raw query scores and no fitted ranker. Secondary transfer check, neither a new benchmark nor a test-set claim.",
+ "primary":"On all training queries with a same-clip donor, take the exact contrast 128 minus 192 at 16 reads. Require positive lower 95% source-video bootstrap limits for both own recall and own-minus-average-other-query recall before describing this as replicated. Use 10000 draws seed 1213. Training video IDs, query IDs and clip IDs must be disjoint from validation. Verify validation endpoint counts by independent time-index selection.",
+ "other":"Show actual 64,96,128,160,192, first half vs second half, random 128 drawn as 64 compulsory plus 64 among 128 extras; compare own vs uniformly placed continuous intervals of same duration, and quantify change in concentration by the uncovered intervals. Report all 1067 training questions separately for own recall only."
+}

@@ -1,0 +1,7 @@
+{
+ "prior":"workdirs/online-adaptive-quality-20261213-r1",
+ "lv":"workdirs/online-interval-lv-20261213-r1",
+ "nlq":"workdirs/online-nlq-transfer-20261213-r1",
+ "known":"LVBench aggregate fractions among reader selections are known, including selections in the reference window. Analyze all stored evidence independently of retrieval and transfer unchanged development mean to NLQ W8. This is a descriptive analysis, not a claim of causal effects or that time-window annotations are complete.",
+ "method":"Mark 64/192 by largest cosine with LV development mean over the final 192-key bank. This is offline diagnostic only. On each query measure the marked fraction among 16 selected, all annotated positions when present, and selected in-window vs outside on exactly the same queries with both kinds. Give all queries equal weight. 10000 original-video resamples. Compare actual online enhancement bitmask against this on LV only. No tuning. Also report interval coverage and top16 hits."
+}

@@ -6,13 +6,36 @@ from pathlib import Path
 import subprocess
 import time
 
+# Physical GPU indices authorized for new project jobs from 2026-12-14.
+# Existing leases are deliberately unaffected.
+ALLOWED_GPUS = ('0', '1', '3')
+
+
+# 2026-12-14 22:3x user notice: the GPU3 morning-only window takes effect from 2026-12-16 local time.
+WINDOW_START = (2026, 12, 16)
+
+
+def window_gpus():
+    """2026-12-14 21:47 user notice: physical GPU3 admits new jobs only 00:00-11:59 local time,
+    effective from WINDOW_START. Before that date GPU3 admits no new jobs at all
+    (user 2026-12-14: GPU3 is not used until the window starts).
+    acquire() re-applies this on every poll, so GPU3 joins / leaves the watch list automatically;
+    jobs already admitted to GPU3 keep running."""
+    now = time.localtime()
+    if (now.tm_year, now.tm_mon, now.tm_mday) < WINDOW_START:
+        return ('0', '1')
+    return ('0', '1', '3') if now.tm_hour < 12 else ('0', '1')
+
 
 def preferences(policy):
     values = policy.get('preference') or str(policy.get('gpu_index', '0,1,2,3')).split(',')
     values = list(dict.fromkeys(str(v).strip() for v in values))
     if not values or any(not v.isdigit() for v in values):
         raise ValueError('GPU indices must be comma-separated integers')
-    return values
+    permitted = [v for v in values if v in ALLOWED_GPUS]
+    if not permitted:
+        raise ValueError(f'No permitted GPUs in {values}. Allowed: {ALLOWED_GPUS}')
+    return permitted
 
 
 def inventory():
@@ -34,9 +57,11 @@ def eligible(row, policy):
 
 @contextmanager
 def acquire_exclusive(policy, on_wait):
-    indices = preferences(policy)
-    stable = {index: 0 for index in indices}
+    requested = preferences(policy)
+    stable = {index: 0 for index in requested}
     while True:
+        indices = [i for i in requested if i in window_gpus()]
+        stable.update({i: 0 for i in requested if i not in indices})
         rows = inventory()
         if any(index not in rows for index in indices):
             raise ValueError('Requested GPU is absent from nvidia-smi inventory')

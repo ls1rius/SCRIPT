@@ -1,0 +1,6 @@
+{
+ "id":"equal-tie-check-1",
+ "known":"Post-hoc sensitivity for the completed 1274-question LVBench equal-byte replay. Compact, original_pixels, k64 and k192 had 92,92,94 and 103 tied top scores. Fractional credit was already examined. Do not replace primary results.",
+ "check":"Enumerate all 24 global priority rules for choosing among exactly tied options in all four arms. In addition re-run all 381 tied arm-question inputs, check exact predictions, ties and original four scores before applying an intervention. The model remains BF16. At the output projection alone recompute four logits with FP32 matmul on the very same hidden states and weights, no TF32. Choose among the original maximizers only. Inspect whether projecting these four logits back to BF16 reproduces the old four values. Do not apply to non-tied rows or call this a full FP32 run.",
+ "report":"Report score-drift checks, total changes vs original, total correct under the two tie sensitivity analyses and the original two criteria under projection-based tie breaks. No accuracy-based subset selection."
+}

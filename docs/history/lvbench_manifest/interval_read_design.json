@@ -1,0 +1,9 @@
+{
+ "source":"workdirs/online-nlq-transfer-20261213-r1",
+ "note":"Prospective readout comparison on the already identified Ego4D NLQ 444 val/60 video subset. Only retrieval, not answer quality. All queries kept. Exposure to overlap and sampling geometry before scoring. No access to validation interval annotations for the methods.",
+ "state":"Same W8 q-specific scores, same 192 retained slots in time order, same 16-frame read. No new image embeddings or access to other questions on the video.",
+ "model":"Estimate the distribution of number of positive W8 slots conditional on a nonempty intersection using only the 1067 training segment labels. Assume uniform start given this length. For the interval, use average exp(z) as a likelihood factor, z the question's CLIP similarity normalized across 192 slots by population standard deviation. One unknown semantic anchor uniformly placed within the interval. No hyperparameter search. Zero score variance gives a uniform anchor. Win if any of the 16 points is in the interval.",
+ "policy":"Exact DP for 16 distinct positions maximizing expected hit. Ties choose earliest predecessor/last. Compare with top16 raw, top16 marginal probability of belonging to the interval, earlier radius-two NMS, and 16 centers of 12-slot bins (earlier tie). Also evaluate the identical optimizer with all similarities zero.",
+ "primary":"DP minus top16 raw interval hit. Original source video clusters, exact two-sided sign flip p below .05 and positive lower 95% bootstrap limit. One primary. Report all controls, including outcome if ignoring the text, and separate all-other-question selection without refitting.",
+ "checks":"Compare optimum to exhaustive enumeration on small banks; verify invariance for point-length prior, no duplicate selections, independent scoring of true hits, train/val source separation. 1 MiB constrains video state, not globally shared length distribution or transient reader workspace."
+}

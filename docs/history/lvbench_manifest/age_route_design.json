@@ -1,0 +1,10 @@
+{
+  "question": "Can a deployable readout choose between global retrieval and uniform recent frames when event ages are unknown?",
+  "scope": "Retrospective on known aggregate QA results. New router, no claim of a fresh holdout. Same W32 192-slot bank and visual token count.",
+  "fit": ["workdirs/online-recent-video-20261213-r1", "workdirs/online-recent-replica-20261213-r1"],
+  "test": "workdirs/online-jitter-20261213-r1",
+  "fit_target": "E30 vs M60 or L600, each of three phases carries one third of total training weight. Never use QA answers to train, scale, or choose threshold.",
+  "features": "192 stem scores only. Relative to older 160 mean and population SD, take mean and max of newest 32. Third feature is fraction of top 16 from newest 32. No absolute times, uid, question type, future queries, or option features.",
+  "estimator": "StandardScaler and logistic regression with C=1.0, lbfgs, all 714 rows. Switch from global to recent uniform iff probability >= 0.5.",
+  "test_target": "R0 vs R32 or R568. Three equal-weight observations per question. Primary outcome is QA change vs W32 global, paired by video, two-sided sign flip and 95% percentile bootstrap. Also report W8 global comparator, AUC, switches, window hits, per-phase counts, perfect age-label rule and per-question answer oracle (diagnostics only)."
+}

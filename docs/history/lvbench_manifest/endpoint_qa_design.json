@@ -1,0 +1,8 @@
+{
+ "version":"tail-endpoint-qa-v1",
+ "source":"workdirs/online-tail-endpoint-20261213-r1",
+ "snapshot_sha":"f829b3d31c1574f9b54495da34b96eb1c71eda8c1586b9ad8e67b5ed3261f5c6",
+ "context":"Prepared before dense hit results. Original probes show localization changes +14 and +35 but not better than simple left edge selection consistently. Only run new 7B inference if the prior dense endpoint localization primary passes in both cohorts. These questions and baseline answers are known. No independent test claim.",
+ "arms":"W32 global 16 versus same selected historical images and same recent quota with balanced gaps (endpoint), or floor(32*i/q) tail positions (left). Test early and late at original paired snapshots, no middle. 556 questions, all observed, even if no changed inputs. All use actual times and JPEGs, identical prompts and 1344 image tokens. Global unchanged scores reused, repeated lists deduplicated, 1257 new forwards plus gates.",
+ "primary":"Early endpoint minus global. Need positive lower 95% percentile limit and video sign flip p<.05 in each cohort. Also require early endpoint minus left passes both for method-specific attribution. Report paired late changes and early-minus-late at same read counts, 24 shared tie orders, true answer log-probabilities and margins. Late event localization is identical but changed context may affect QA. No subgroup selection. Bootstrap 10000 draws at video level seed 1213."
+}

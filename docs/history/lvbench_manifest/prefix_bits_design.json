@@ -1,0 +1,12 @@
+{
+ "trace":"workdirs/online-twin-lossless-20261213-r1",
+ "sha":"5dd470166b7112120633099a9fb182e3c805cee1acfe7508cd5ff138d2ff65ae",
+ "replay":"workdirs/online-twin-rgb-20261213-r1",
+ "replay_sha":"ec35827a82cdc78a5a6c29a242fc1a3a8086b3a2935f2df0c622214218d80298",
+ "stems":"workdirs/online-twin-capacity-order-20261213-r1/7b_report.json",
+ "stems_sha":"4a6af1f4c8c89155f047bc586c854a1c63666dfd94cea866e3057850c0b61fef",
+ "codec_sha":"a445bb43dd12df16064b1436ba2416ad04598c6ba58de32defd42b99afeb2a19",
+ "scope":"Follow-up on reused 350 TwinPast pairs, 4 Hz. Tighten persistent state from 1580680 B to 1048576 B. Independent prefix bank per branch, no question, future length, other video or answer input. Scratch, audit copies, input, models and saved outputs outside. Not a timing comparison.",
+ "algorithm":"Same 14 live times and early 8 readouts as E, per-packet shift stored in signed length, 8 B counter, 20 B header. Start green difference PNG, retain successively fewer RGB high bits with midpoint recovery. At shift 5 use raw packed 3-bit channels. Re-encode only via current packet. Fixed cap 74877 B each versus pool 1 MiB with largest first, tie oldest. Only reduce packets over fixed cap. Stop once true aggregate fits. Fixed reaches first feasible shift, pooled must be no coarser at any common live position.",
+ "primary":"Compare pooled minus fixed final mean absolute RGB error averaged over 8 frames then two branches per pair. 10000 resamples over 329 stems, seed 1213. Secondary maximum error, shifts, lossless fractions, old packet rewrites, peak bytes. Verify nested direct reconstruction for every changed payload. Count identical original frames rendered different within pairs and vice versa. QA is separate. No claim of monotone improvement in empirical MAE."
+}

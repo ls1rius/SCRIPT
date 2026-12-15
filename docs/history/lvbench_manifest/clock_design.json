@@ -1,0 +1,11 @@
+{
+  "version": "lv-clock-v1",
+  "motivation": "Secondary analysis on a naturally cued subset. The previous capacity study uses text-image similarity. If a question gives an explicit temporal address, does extra storage help when approximate location is known?",
+  "population": "Every LVBench question whose stem (strictly before the first option) contains a word-delimited integer minutes:two-digit seconds timestamp. First 20 videos (30 eligible questions) for development. Remaining 83 videos (178 eligible questions) for testing, including all eligible questions even on malformed or absent evaluation intervals. Overlaps the capacity study. Never use option text or time_reference to select frames.",
+  "mechanism": "Convert each matched string to seconds. Target the midpoint of the first and last such values, or the single value. Choose the nearest 16 stored times, earlier on exact ties, restore chronological order. Cache sizes 16, 64, 192 are nested 1 Hz dyadic JPEG stores as in lvbench-capacity-1213-v1. Always present 16 frames with their real times except the diagnostic negative control. Same direct letter scoring and prompt.",
+  "negative": "Take the contiguous length-16 window in 192-slot rank space and move its start forward 88 ranks for starts below 88 or back 88 otherwise. This keeps the window chronological and disjoint even at endpoints. Display the true target window time labels in both arms. Only the images differ. Offline falsification only.",
+  "primary": [["clock192","k16"],["clock192","displaced"]],
+  "secondary": [["clock192","clip192"],["clock64","k16"],["clock192","clock64"]],
+  "criterion": "After all eligible test questions, require positive net and lower endpoint above zero for both primary comparisons under 10000 paired whole-video bootstrap draws with seed 1213. Include every eligible video. Separate development. Record median distance to target, reference coverage using actual frame times, prompt-clock equality in the negative control, and the storage versus retrieval breakdown. Do not extrapolate to questions without time cues.",
+  "reuse": "Use the frozen direct k16 and top192 logits for each question. Recompute first k16 prefix and direct readout per run as a consistency check."
+}

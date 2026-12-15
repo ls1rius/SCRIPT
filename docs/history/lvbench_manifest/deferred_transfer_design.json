@@ -1,0 +1,6 @@
+{
+  "id": "deferred-transfer-1213",
+  "fixed": "Use the same 28 videos, 88214 arrivals, 164 questions and E+30/60/600 query boundaries as recent-reserve-28-1213. Distinct stops also include video ends. No selection from scores or future stream content. No parameter changes after seeing results on these videos.",
+  "arms": "Compare the matching immediate policy to W8 longest cap 12 or W32 area cap 32. Full admission at 1Hz, batch of four, 1 MiB serialized persistent memory per arm. Check CPU predictions against a GPU replay on every video, comparing bytes of all flushed banks and every cosine score, frame ID and query. Track padded input reduction, worst pending batch count and peak bytes, not latency.",
+  "frequency": "Separately on 011 then the other 28, deterministic CPU schedules every 1,4,8,16,32,64,128,256,512,1024 arrivals starting at 192 and final boundary, and end only. Include irregular schedules at the same mean spacing via geometric intervals with fixed seed 1213. Count padded inputs and maximum and median batches at query. Use the same stops within all matched arms. This costs analysis has no accuracy endpoint."
+}

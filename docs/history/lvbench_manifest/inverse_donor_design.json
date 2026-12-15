@@ -1,0 +1,7 @@
+{
+ "source":"workdirs/online-equal-scale-20261213-r1",
+ "sha":"2efc5318202a2118b9314020a848088601eb1329097d6c5eaab5664f81df2e68",
+ "scope":"Post hoc sensitivity of the 32B capacity-by-matching interaction. Same 83 LVBench videos and 1274 questions, observed own +27 and rotated -34, original shift temporal hit change -15 close to mean -13.94 across shifts. Do not interpret as a held-out replication or retest raw accuracy. No tuning on alternative assignments.",
+ "condition":"Take the inverse of the lv-rotate-v1 hash cycle per video (predecessor instead of successor), no selection by hit count. Distinct donor for n>=3; same donor unavoidable with two questions. Reuse archived own and forward donor. Fixed prompts, slots, question-only selection and chronology. Verify two anchor scores and all 16-image presentations. Read 64x16384 and 192x5461 real archives separately.",
+ "comparison":"Primary (compact minus 64 own) minus (compact minus 64 inverse donor), BF16 default ties. Positive 95% video-cluster percentile interval and exact video sign p<.05 required. Report also FP projection on ties. Secondary donor changes, forward vs inverse and their average, no independent-reader or causal claim. Original equal-byte accuracy criterion remains failed regardless of this diagnostic."
+}

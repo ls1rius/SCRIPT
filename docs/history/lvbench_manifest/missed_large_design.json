@@ -1,0 +1,10 @@
+{
+ "source":"workdirs/online-missed-evidence-20261213-r1",
+ "design":"e6e8dadbe2b9890a6e73d33ebdd2a09f60c67827692b9f0a737e0d4846a58e3b",
+ "frozen":"ba7546d8cb0038b0c1f0326b0a0e711aee08b37a938de183558c80763d4a730b",
+ "report":"b07a5ce5049a9f552fc04bb15b0df928c748adddd46ea31c6b59be0e54ad92a9",
+ "parent_frozen":"cf19b90f328b75d1ca4198694e2da27f021969188c8996b06ab17aedb7a2b9d7",
+ "scope":"Follow-up after positive 7B missed-span insertion on 296 queries. Same questions, same K archive, same image times and same prompt. No independent videos. Verified 32B baseline from parent own KN plus two new inputs per query and two anchors. Only target and placebo needed for primary.",
+ "primary":"32B T-P over all 296, average 24 common tie priorities within question then 10000 video cluster bootstrap draws seed 1213 lower 95 percent above zero and exact two-sided video sign p<.05. No selection by 7B correctness.",
+ "secondary":"Baseline contrasts, 32B minus 7B difference in T-P, jointly correct under both readers, equal video average, sensitivity to tie rule, single stored, duration <=60 and exact position subsets. Also single-vs-multiple conditional difference. No claim of QA gain achievable without annotations."
+}

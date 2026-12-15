@@ -1,0 +1,6 @@
+{
+ "id":"byte-cycle-single-query-1",
+ "motivation":"In the 25-query trace, scan took least write time and mix6 least total time. Use the same tapes with only one endpoint question, following 25-query results. This is a workload sensitivity check, not a new test cohort.",
+ "cases":"As byte-cycle-1 except keep only the endpoint and last stem from each 25-query sequence. Same preheat as before, rotate the first arm by one and take three passes. Keep same ledger, reference digests and final code comparisons. Check same-policy final selections against the 25-query runs. Compare within the single-query run. Different lease and load prohibit attributing all cross-run times to timing of questions.",
+ "hypothesis":"Infrequent queries reverse the total cost ordering, making on-demand scan cheapest for a single endpoint. Any differences of final frame list or reference digest must be reported."
+}

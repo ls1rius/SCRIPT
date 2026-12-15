@@ -1,0 +1,7 @@
+{
+ "version":"capacity-hit-scale-v1",
+ "source":"workdirs/online-capacity-scale-32b-20261213-r1",
+ "labels":"workdirs/online-cell-capacity-20261213-r1/locations.json",
+ "scope":"Exploratory diagnosis fixed while untimed 32B inference was nearing completion. Previous 7B results, aggregate time hits and neighborhood evidence known. No tuning on subgroups. Use actual displayed times from the two frozen untimed shards for both readers. All 1274 questions including those without valid intervals. No frame or question replacement.",
+ "analysis":"Partition each of matched versus small and matched versus rotated by actual interval hit pair, plus missing intervals. For each report changes of correct counts in both readers, 32B FP32 tie sensitivity, change of advantage, unique gains, simultaneous gains and sign reversals on the same questions. Exact hits can miss contextual evidence. Subgroups are descriptive, not causal mechanisms. Report a video bootstrap interval on the largest common miss group, no multiple-testing claim."
+}

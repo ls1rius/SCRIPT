@@ -1,0 +1,6 @@
+{
+ "id":"key-envelope-1",
+ "context":"Post-hoc stress test. At batch 16 and 192 slots, compressed interval enumeration predicted a failure for allowance 32 between 217 and 439 after full write-back. At 292 a latency-constrained writer has to have computed at least 17 real keys since 217, hence paid for at least 32 inputs. Only 31 such images present by 292 survive at 439, out of 96 needed. Allowance 48 predicted to incur no excess over on-demand when all gaps <=300 from an initial query at 192, if all live keys can fit.",
+ "probes":"On both captured tapes, query at 192, 217, 439, every additional 300 arrivals after 439, and final. Use all associated stems at each probe. Never pass future probe times to the writer. Serialize and restore. Record the writer status at 292 without probing it.",
+ "check":"Compare allowance 32, 48, 192 with write-back. Verify 217-439 excess of 16, 0 respectively vs 192 and equal total for 48 vs 192 at every query. Compare selected 16 stamps and all scores, including a separate recomputation from stored JPEGs for the on-demand arm. Audit byte space for all keys at every prefix, pad to 16 for each actual batch, account recomputation separately. No QA. No general claim for a stream whose keys do not fit."
+}

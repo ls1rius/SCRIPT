@@ -1,0 +1,10 @@
+{
+ "version":"mid-capacity-v1",
+ "scale":"workdirs/online-capacity-scale-32b-20261213-r1",
+ "scale_sha":"ec33c4868ed3c4734796b382fcc23dae2f68858d2c54bdd5b48cafdb936e8cb5",
+ "cell":"workdirs/online-cell-capacity-20261213-r1",
+ "cell_sha":"e2ac90c759c891689b676aa5de41c5081a51e2248ea2148b41060ac6651b2f7c",
+ "scope":"Exploratory follow-up on all 1274 LVBench questions. 7B/32B untimed matched-minus-small and matched-minus-rotated at 192 both known positive. Prior 7B timed 64->192 inconclusive. No fresh sample or independent reader-family claim. Keep the prior no-time prompt, 16 images, 1344 visual tokens, same 192 raw JPEG archive. Choose from the existing nested 64 grid. Reuse archived exact 16 and 192 results. Add two untimed scores (64 top16 and same within-video donor at 64) in each reader. Re-evaluate first matched question for each shard as an identity check.",
+ "primary":"32B direct 192 minus direct 64 AND change of matched-minus-rotated advantage going from 64 to 192. Positive lower 95% cluster interval and exact video sign flip p below .05 for both to support continued growth of matching and accuracy. Report 7B test separately, 64 minus small and matched64 minus rotated64 in both readers, early minus later increments, and reader by effect differences. Video bootstrap 10000 draws with seed 1213. BF16 default first, 24 joint tie priorities. Do not infer saturation from an inconclusive gain.",
+ "limits":"Between 16 and 64, image selection becomes possible. Both raw 64 and 192 candidates are replayed under a common 192-slot source; no new 1 MiB claim. Comparing steps does not normalize by added capacity. Donor derangement is a diagnostic only. Average accuracy changes need not identify evidence use."
+}

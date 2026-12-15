@@ -1,0 +1,12 @@
+{
+ "source":"workdirs/online-prefix-bits-20261213-r1",
+ "trace_sha":"994b36f120203b3da71710cd4a25c3d1b9bca17fe4aa0b8b7cee8878d799eac4",
+ "qa":"workdirs/online-prefix-bits-qa-20261213-r1",
+ "frozen_sha":"3ead5a1bd4e8b66e3f7e57fa0320abc132683986f85482382628b0ce4760683d",
+ "large":"workdirs/online-prefix-bits-32b-20261213-r1",
+ "large_sha":"6e42a74824c8ea5935a9946dc4b1e80c13b840f932eb4a49676648cac995bd03",
+ "prior":"workdirs/online-twin-capacity-order-20261213-r1",
+ "scope":"Exploratory after seeing both uncompressed endpoints, before either 1 MiB QA summary. Same 350 pairs. No intervention uses answers, options, other branch images or future duration. Same 8 untimed early readout, normalized question as cluster. Exact positions E require 14 stored frames, greedy A uses 8. 7B, follow with 32B only if main raw-budget 32B F minus G passes its registered test. Not a held-out replication.",
+ "inputs":"Complete a two by two factorial. E tight F and A wide G are published separately. Compute E wide W and A tight U by deterministic frame-independent encoding at first feasible shift, quotas 131051 or 74877 payload bytes. Verify each F and G against archived actual readouts, reuse only exact images with same clock. Reuse matching reference scores for unmodified W and U and earlier identical encoded outputs. Fixed quotas require no pixel history for encoding. U uses less than one MiB. W cannot be claimed within one MiB. Only F and G match the one MiB cap. Original RGB E and A outside factorial.",
+ "estimands":"In units of pair-correct under shared tie priority, time effect T=((F-U)+(W-G))/2, quota tightening Q=((F-W)+(U-G))/2. T+Q=F-G. Interaction (F-U)-(W-G). Main contrast chronological F-U, both at same tight per-slot cap. Average over all 720 priorities then 10000 stem bootstrap, exact two-sided stem sign p. Require lower 95% > 0 and p < .05. Report individual cells, priority range, position advantage at wide quota, T,Q and interaction, interior reversal and change in order effects descriptively. Also report raw margin and branch argmax changes. No inference of equivalence."
+}

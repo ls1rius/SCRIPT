@@ -1,0 +1,6 @@
+{
+ "source":"workdirs/online-double-grid-20261213-r1",
+ "motivation":"Complete a 2 by 2 factorial control. The 384-slot retrieval outcomes and the original 192-slot QA are known. The fixed-budget QA was still running and aggregate results were not inspected before choosing this control. This is an exploratory extension.",
+ "scope":"All 1096 non-clock questions. Preserve 384-slot timestamps, single-image int8 keys and exact 16 choices. Rebuild all 384 surviving images per video from original incoming packets using 4693 bytes each with the original codec. Compare the 192 shared slots byte-for-byte with the original. Use a single uint32 count and 384 records of size 5461. 2097028 bytes per video. This is a higher-budget diagnostic, not a 1 MiB method.",
+ "main":"QA correct high384 minus original 192, video-level paired exact sign flip and 95% bootstrap. Also high384 minus low384, density by image quality interaction, short-target subsets. Each comparison descriptive, no selection of methods from these data. Original 16 images shown in time order, gate each shard on an archived 192 answer."
+}

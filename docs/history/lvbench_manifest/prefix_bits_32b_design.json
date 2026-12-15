@@ -1,0 +1,10 @@
+{
+ "source":"workdirs/online-prefix-bits-20261213-r1",
+ "qa":"workdirs/online-prefix-bits-qa-20261213-r1",
+ "qa_design":"c2b59a700f9436a297a1dabb629041a93a627fef56937829d4e88d7c06b3aab5",
+ "inputs_sha":"3ead5a1bd4e8b66e3f7e57fa0320abc132683986f85482382628b0ce4760683d",
+ "prior":"workdirs/online-twin-capacity-order-20261213-r1",
+ "prior_report":"314dc59122bd465ea8aa859b325c4d63ca0eec7adff581e25f5410d6c24f1b9b",
+ "reason":"The larger 32B reader gained 5.57 points chronological E vs A on original unequal storage. Test whether storing more temporal positions still helps under 1 MiB at reduced precision. Frozen after raw 32B, before 7B reduced precision summary and before new 32B scoring. No new data. Same 350 pairs. LVBench exchange priority for GPU admission.",
+ "protocol":"Same P,F,G checked images, order and independent reuse rules as 7B. Verify 32B uncompressed anchor. Main 32B contrast F minus G chronological pair-correct averaged over 720 common tie priorities, 10000 stem resamples seed 1213 and exact stem sign flips. Positive lower 95% bound and two-sided p<0.05. Other comparisons exploratory, including P-G, P-F, order, drop 19 pairs with branch-dependent precision on shared content, and (F-G)-(E-A) which measures change from compression. G uses the eight fixed quotas computed from the original greedy stream readouts, not full stream pixel replay. No claim of an isolated capacity effect."
+}

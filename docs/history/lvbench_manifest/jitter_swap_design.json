@@ -1,0 +1,11 @@
+{
+  "study": "LVBench W32 matched boundary switch with fixed context",
+  "scope": "Post hoc mechanism diagnostic after jitter. Uses privileged annotation boundaries, never a deployable policy or fresh holdout.",
+  "source": "workdirs/online-jitter-20261213-r1",
+  "eligible": "All 255 R0 questions with delay at least 3 seconds. Exclude 26 for whom post-event controls have not arrived.",
+  "selection": "W32 at R0. Shared context is the 15 highest stem CLIP scores outside [lo, E+3), breaking ties by earlier time. Insert exactly one second bin among E-1, E, E+1, E+2. E denotes exclusive event end. Keep order and insertion rank fixed.",
+  "display": "U uses existing untimed_content with no order statement. T uses real times and order statement. The secondary display interaction includes both formatting changes.",
+  "primary": "U accuracy (E-1 minus E) minus (E+1 minus E+2), paired at question level. Two-sided exact video sign flip p<.05 and positive 95% video bootstrap interval. The second adjacent pair controls ordinary perturbations, not all scene changes.",
+  "secondary": "Each switch alone, T analogue and T minus U interaction. Tie credits, correct answer probability and RGB changes are diagnostic only. Report all.",
+  "reader": "Qwen2.5-VL-7B, 1344 visual tokens, four letter logits with first-index ties. Original timed Key8 gate per partition."
+}

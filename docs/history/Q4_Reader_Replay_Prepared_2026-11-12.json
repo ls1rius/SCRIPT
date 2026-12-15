@@ -1,0 +1,139 @@
+{
+  "at": "2026-11-12",
+  "title": "Q4 reader-only replay prepared, not launched",
+  "user_request": "用户认为“筛选几乎没有筛”是最大问题，问处理办法并提议改提示词；同意先做不重跑筛选的读者回放，由助手准备冻结配置和输入、不启动GPU。",
+  "motivation": {
+    "final_label_share": {
+      "irrelevant": 0.0783,
+      "context": 0.8521,
+      "direct": 0.0696
+    },
+    "final_label_counts": {
+      "irrelevant": 5137,
+      "context": 55914,
+      "direct": 4567
+    },
+    "note": "500题最终标签：context约85%、direct约7%、irrelevant约8%，uncertain为0；筛选仅去掉7.8%。逐句相关性判断对全局问题几乎无压缩，改提示松紧只在误删与全留之间滑动。"
+  },
+  "root": "/mnt/ssd2/hli/work/workdirs/VideoAgent/Q4-reader-replay-500-20261112-r1",
+  "state": "prepared; no GPU, no model call, no launch.json",
+  "entry": "script/run_q4_reader_replay.py",
+  "core": "script_core/q4_reader_replay.py",
+  "tests": "tests/test_q4_reader_replay.py (10 passed)",
+  "parent": "workdirs/Q4-adaptive-500-20261105-r1 (read-only; unchanged)",
+  "design": {
+    "model_calls": "final reader only (qplus_answer, compact view, strict letter, greedy, 150s cap); 13 arms x 500 = 6500 calls",
+    "arms": {
+      "kept_all": "Archived Q4+ reader input (kept rows, archived order); reproduction control",
+      "kept_time": "Same kept rows in chronological order; isolates row order",
+      "source_time": "Filter off: every navigated source (kept + excluded), chronological",
+      "full180_time": "All captions of the video (scene closure), chronological",
+      "uniform_as_kept": "Evenly spaced rows of full180_time, count matched to kept rows",
+      "kept_dedup": "Kept rows with normalized-identical texts merged (first text, union of intervals)",
+      "direct_ctx2": "Rows labeled direct + every 2nd context row (chronological stride)",
+      "direct_ctx4": "Rows labeled direct + every 4th context row",
+      "direct_ctx8": "Rows labeled direct + every 8th context row",
+      "direct_only": "Rows labeled direct only (may be empty)",
+      "direct_witness": "Rows labeled direct + rows cited by the final Q4 audit",
+      "uniform_as_direct_ctx4": "Evenly spaced rows of full180_time, count matched to direct_ctx4",
+      "question_only": "No observations; question and options only"
+    },
+    "baseline": "kept_time",
+    "per_arm": {
+      "kept_all": {
+        "mean_rows": 120.962,
+        "mean_input_tokens": 3085.812,
+        "empty_inputs": 0
+      },
+      "kept_time": {
+        "mean_rows": 120.962,
+        "mean_input_tokens": 3085.812,
+        "empty_inputs": 0
+      },
+      "source_time": {
+        "mean_rows": 131.236,
+        "mean_input_tokens": 3307.134,
+        "empty_inputs": 0
+      },
+      "full180_time": {
+        "mean_rows": 161.222,
+        "mean_input_tokens": 3955.674,
+        "empty_inputs": 0
+      },
+      "uniform_as_kept": {
+        "mean_rows": 120.962,
+        "mean_input_tokens": 3085.462,
+        "empty_inputs": 0
+      },
+      "kept_dedup": {
+        "mean_rows": 105.264,
+        "mean_input_tokens": 2868.204,
+        "empty_inputs": 0
+      },
+      "direct_ctx2": {
+        "mean_rows": 65.3,
+        "mean_input_tokens": 1857.102,
+        "empty_inputs": 0
+      },
+      "direct_ctx4": {
+        "mean_rows": 37.45,
+        "mean_input_tokens": 1244.412,
+        "empty_inputs": 0
+      },
+      "direct_ctx8": {
+        "mean_rows": 23.552,
+        "mean_input_tokens": 938.024,
+        "empty_inputs": 0
+      },
+      "direct_only": {
+        "mean_rows": 9.134,
+        "mean_input_tokens": 620.904,
+        "empty_inputs": 80
+      },
+      "direct_witness": {
+        "mean_rows": 11.318,
+        "mean_input_tokens": 671.43,
+        "empty_inputs": 26
+      },
+      "uniform_as_direct_ctx4": {
+        "mean_rows": 37.45,
+        "mean_input_tokens": 1244.076,
+        "empty_inputs": 0
+      },
+      "question_only": {
+        "mean_rows": 0.0,
+        "mean_input_tokens": 427.994,
+        "empty_inputs": 500
+      }
+    },
+    "inputs": "archived Q4 final labels, sources, scene archive, final-audit citations; gold only in report"
+  },
+  "checks": {
+    "archived_reader_inputs_reproduced": 500,
+    "reader_code_same_as_parent_runtime": true,
+    "capacity_max_tokens": 4886,
+    "frozen_files": 8246,
+    "verify_passed": true,
+    "physical_pool_runtime_check": true,
+    "frozen_hashes_sha256": "831a94a8c97dbb88acb9e549031e1e0394e2b5b6a6bd7307c8ac6ed9047c1ee2"
+  },
+  "launch": {
+    "status": "awaiting explicit user GPU choice",
+    "command": "<vts python> <root>/runtime/script/run_q4_reader_replay.py supervise --out <root> --gpu N",
+    "resource": "one model, 24576MiB shared admission / 22528MiB physical pool, 3 stable observations",
+    "gpu_snapshot_at_prepare": "all four GPUs occupied by other projects; free 23843/16403/20278/6055 MiB, none met 24576MiB admission"
+  },
+  "limits": [
+    "Post-analysis diagnostic on the repeatedly used public 500; not an unseen holdout.",
+    "Replay fixes reader inputs only; it does not measure pipeline cost of producing labels, sources or citations.",
+    "uniform arms sample merged source rows; direct_witness uses citations from an option-aware audit (never gold).",
+    "kept_all keeps archived non-chronological order (268/500 questions); all other arms are chronological.",
+    "Preparation is not evidence of any accuracy effect."
+  ],
+  "unchanged": [
+    "Q4/Q5/Q6 frozen runs and results",
+    "Q6 remains paused_by_user",
+    "paper files",
+    "filter prompt"
+  ]
+}

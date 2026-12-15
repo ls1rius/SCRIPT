@@ -1,0 +1,8 @@
+{
+ "source":"workdirs/online-equal-scale-20261213-r1",
+ "sha":{"7b":"f1eb80fee7ddbda5182d3ab600b576c3c0b8828f68ad6abd3268838582ef14c9","32b":"2efc5318202a2118b9314020a848088601eb1329097d6c5eaab5664f81df2e68"},
+ "labels":"workdirs/online-cell-capacity-20261213-r1/locations.json",
+ "labels_sha":"d227ab1da88c41138ccbd75bba82d706e84bab879f145f996f51fb1a95bd068d",
+ "question":"32B matched gain 27 and rotated loss 34 in equal-byte test. Is the one archived rotation unusual for changes in temporal hits? Exploratory post-hoc. Same data. No new QA estimates without actual forwards.",
+ "method":"Keep hash order and enumerate every nonidentity cyclic shift within each of 83 videos. Within a video use identical shift across 64 high, 192 low and 192 high. Missing boundaries contribute zero, but those questions can donate frames. Exact discrete convolution of independent uniform video shifts. Compare archived shift 1 to all-shift means and central 95% ranges for each donor hit count and for paired changes vs high64 and high192. Quantiles describe allocation only. Cross-classify existing BF16 and FP tie-resolved QA changes for archived shift by observed gain/loss/both/neither/missing reference hits, for own and donor. No causal or held-out inference."
+}

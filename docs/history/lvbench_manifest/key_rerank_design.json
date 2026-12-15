@@ -1,0 +1,7 @@
+{
+ "source":"workdirs/online-key8-20261213-r1/gpu",
+ "audit":"5b891b00550bd44cc02e4651294cc9b7a0b182f8d416e460af71117f1d2a440a",
+ "scope":"Same 83 LVBench videos, 1274 questions, 900 short (1-60 s). Existing 1048516-byte archive. Compare original-resolution 8-bit CLIP keys with CLIP computed on each displayed 4693-byte packet. Both endpoint localization counts seen, no new test set. This CPU replay reuses per-image scores originally batched over 192. No claim of measured latency or exact reproduction of re-batching at 32.",
+ "rule":"Rank by stored key score alone, keep top 32. Within that shortlist equally weight the two cosine scores, return top 16 with ties resolved by earlier time. Consume only 32 rescored values per query. Auxiliary controls: all keys, all low decoded, equal blend from all 192, rescan-only within the same 32 and alternate best ranks of the two full lists. Same-video question rotation for each. No options, hidden labels, bounds or other queries in retrieval.",
+ "tests":"Primary short-window hit vs keys alone and vs low rescan. Require both lower video 95% bounds positive and exact sign p<.05 before extra QA or GPU batch verification. Also report exact short joint hit table, union, how many exclusive gains unavailable to shortlist, expected coverage under random choice of 16 from the top32, and all annotated. Check score integrity against pre-existing retrieval audit and bank hash, and position-matched vs same-video donor interaction. No selection of another method from results."
+}

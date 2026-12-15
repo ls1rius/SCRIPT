@@ -1,0 +1,6 @@
+{
+ "name":"live-index-schedule-v1",
+ "context":"On 103 stream lengths, simulated persistence under no extra byte pressure favored low bit-reversed arrival priority. On the first development stream, B=31, rank scheduled 592 encodes vs 768 for oldest-first. Unscheduled batch-16 with B=15 previously used 848 for each of the first two streams. Lower write count alone does not imply less compute at high query rates.",
+ "population":"Same two live-index tapes, original prefix queries. No new QA inference. Retain exactly 192 JPEGs where possible. Keys are optional, using the same per-entry accounting. Change only which pending frames are indexed. Under sufficient bytes, when pending count would exceed 31, process 16. Compare the 16 lowest bit-reversed ranks ('durable') with oldest 16 by arrival ('old'). Each probe uses independent temporary encodes in batches of 16, duplicate pad as necessary.",
+ "audit":"Use the original 50 checkpoints. Check every prefix size against the cap, verify stored payloads, count every CLIP image write and padded query image, record any eviction of keys due to bytes, any missed bound, compare all 600 selected sets to the stored full-scan-equivalent selections. Count total budget under the earlier query schedule and compare with B=15. No claims of wall clock from encode counts or of universal equivalence."
+}

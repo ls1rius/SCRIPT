@@ -5,6 +5,8 @@ from . import o_sentence_filter as core
 from .o_generation import decoder_contract, constrained_prefix
 from .schemas import restore_empty_arrays
 from .config import digest
+from . import observation_scores
+from . import query_rewrite
 
 OPERATION = 'o_independent_batch'
 PROMPTS = {core.EXTRACT: core.EXTRACT_PROMPT, core.FILTER: core.FILTER_PROMPT,
@@ -15,7 +17,8 @@ def validate_packet(packet):
     from .q_repair import OPS as Q3_OPS
     from .q_v4 import NEW_OPS as Q4_OPS
     rows = packet['items']; scope = packet['scope']; operation = packet['operation']
-    if operation not in (*PROMPTS, *Q3_OPS, *Q4_OPS, 'p_filter', 'p_extract', 'p_fidelity', 'p_relevance', 'p_reader_review', 'q_filter') or not 1 <= len(rows) <= 4:
+    if operation not in (*PROMPTS, *Q3_OPS, *Q4_OPS, observation_scores.OPERATION, query_rewrite.OPERATION,
+                         'p_filter', 'p_extract', 'p_fidelity', 'p_relevance', 'p_reader_review', 'q_filter', 'u_filter', 'u_score') or not 1 <= len(rows) <= 4:
         raise ValueError('O batch requires 1..4 rows of one supported operation')
     if not scope.get('question_id') or not scope.get('condition'):
         raise ValueError('Missing batch question/condition scope')
@@ -27,6 +30,24 @@ def validate_packet(packet):
                  if k in row['request']} for row in rows]
     if any(c != contexts[0] for c in contexts):
         raise ValueError('Question/options/brief differ within batch')
+    if operation == 'u_filter':
+        from .u_units import validate_request as validate_units
+        if scope['condition'] != 'original_question_only':
+            raise ValueError('Unit filter requires original-question-only scope')
+        for row in rows:validate_units(row['request'])
+    if operation == 'u_score':
+        from .u_unit_scores import schema as unit_score_schema
+        if scope['condition'] != 'original_question_only':
+            raise ValueError('Unit scoring requires original-question-only scope')
+        for row in rows:unit_score_schema(row['request'])
+    if operation == observation_scores.OPERATION:
+        if scope['condition'] not in ('original_question_only', *query_rewrite.CONDITIONS):
+            raise ValueError('Observation scoring requires the original question, optionally with a rewrite focus')
+        for row in rows:
+            observation_scores.schema(row['request'])
+    if operation == query_rewrite.OPERATION:
+        for row in rows:
+            query_rewrite.validate_request(scope['condition'], row['request'])
     if operation in Q4_OPS:
         from .q_v4 import validate_request
         if scope['condition'] != 'evidence_audit_with_options':
@@ -70,6 +91,24 @@ def validate_packet(packet):
 
 
 def messages_for(operation, request):
+    if operation == query_rewrite.OPERATION:
+        from .schemas import decoder_schema
+        schema = query_rewrite.schema(request)
+        return query_rewrite.messages(request), schema, decoder_schema(schema), {}
+    if operation == observation_scores.OPERATION:
+        from .schemas import decoder_schema
+        schema = observation_scores.schema(request)
+        return observation_scores.messages(request), schema, decoder_schema(schema), {}
+    if operation == 'u_score':
+        from . import u_unit_scores as us
+        from .schemas import decoder_schema
+        schema=us.schema(request)
+        return us.messages(request),schema,decoder_schema(schema),{}
+    if operation == 'u_filter':
+        from . import u_units as u
+        from .schemas import decoder_schema
+        schema=u.schema(request)
+        return u.messages(request),schema,decoder_schema(schema),{}
     if operation.startswith('q4_'):
         from .q_v4 import schema as build_schema, messages
         from .schemas import decoder_schema
@@ -146,7 +185,7 @@ def generate_batch(backend, packet):
     contracts = [messages_for(operation, row['request']) for row in rows]
     sequences = [tokenizer.apply_chat_template(c[0], tokenize=True, add_generation_prompt=True)
                  for c in contracts]
-    limit = 1536 if operation.startswith('q4_') else 1024 if operation.startswith('q3_') else 64 if operation=='q_filter' else 8192 if operation=='p_extract' else 256 if operation=='p_fidelity' else 2048 if operation in (core.EXTRACT,'p_extract','p_filter','p_reader_review') else 1024
+    limit = 2048 if operation in ('u_filter','u_score') else 1536 if operation.startswith('q4_') else 1024 if operation.startswith('q3_') else 64 if operation=='q_filter' else 8192 if operation=='p_extract' else 256 if operation in ('p_fidelity', observation_scores.OPERATION, query_rewrite.OPERATION) else 2048 if operation in (core.EXTRACT,'p_extract','p_filter','p_reader_review') else 1024
     width = max(map(len, sequences))
     context = getattr(model.config, 'max_position_embeddings', None) or getattr(
         getattr(model.config, 'text_config', None), 'max_position_embeddings', 32768)
@@ -214,7 +253,7 @@ def generate_batch(backend, packet):
             **(dict(wire_data=wire_data) if operation in ('p_extract','p_fidelity') else {}),
             **(dict(grounding_audit=grounding_audit) if operation=='p_fidelity' else {}),
             ended_normally=ended, generated_token_ids=tokens, identity_aliases=aliases,
-            decoder=('P-source-reference-review-v1' if operation=='p_reader_review' else 'P-single-decision-batch-v2' if operation in ('p_filter','p_extract','p_fidelity','p_relevance') else
+            decoder=('U-unit-labels-batch-v1' if operation=='u_filter' else 'U-unit-scores-batch-v1' if operation=='u_score' else 'P-source-reference-review-v1' if operation=='p_reader_review' else 'P-single-decision-batch-v2' if operation in ('p_filter','p_extract','p_fidelity','p_relevance') else
                      'O-source-bound-compose-batch-v2' if operation==core.COMPOSE else 'O-independent-tensor-batch-v1'), max_new_tokens=limit,
             usage=dict(input_tokens=len(sequences[i]), output_tokens=len(tokens))))
     return dict(items=outputs, batch_size=len(rows), scope=packet['scope'],

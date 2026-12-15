@@ -1,0 +1,8 @@
+{
+ "source":"workdirs/online-lv-event-pairs-20261213-r1",
+ "replay":"a283a038b02a264b6a11c744eb8147c29f02c49cbfef69fcf925a9fffa16ae0f",
+ "report":"ab27cb4b1a4a1e5263f94122b5f30d9a57e371869199e3bbebc5be10412b8819",
+ "scope":"After count audit of 105 intervals in 57 videos with an opportunity trade. Exclude six at first and one at last pair with no outside flank. Use every remaining 98 questions. No new answer inference seen. Offline privileged diagnostic only. No deployable access to interval labels or to the favorable bank. Selection does not inspect answers. 7B, frozen untimed 16-frame reader.",
+ "contrast":"Choose the single closed P0 or P1 bank retaining precisely the two reference instants. A,B are these two neighboring retained pictures. L,R are immediately preceding and following retained pictures. Fix context at 14 images at integer mid-quantiles of the other 188 chronological positions. Always 16 frames in order. Four interventions AB, LR, AR and LB. AB/LR versus AR/LB exactly matches the marginal picture at each display position. This measures complementarity against these specific flank alternatives, not the actual P minus S accuracy. A separate historical K top16 repeat is an anchor only.",
+ "primary":"Average accuracy over AB and LR minus average over AR and LB, 24 common ties, 10000 bootstrap draws clustered by video seed 1213 and exact sign p. Require 95% interval excluding 0 and p<.05. Secondary tests for AB vs LR and randomized one vs neither and AB vs randomized one, uncorrected. Include linear correct letter logit minus distractor mean and high-precision audit, all cases, report nulls. Interpret as an exploratory mechanism test selected by the count study, not a new evaluation split."
+}

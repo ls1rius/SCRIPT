@@ -1,0 +1,8 @@
+{
+ "source":"workdirs/online-inverse-donor-20261213-r1",
+ "design_sha":"9ab45cf62fe8070dc53caca07168cdee8e62689e3cb621809ae9bd48b949a631",
+ "baseline":"workdirs/online-equal-scale-20261213-r1",
+ "sha":"f1eb80fee7ddbda5182d3ab600b576c3c0b8828f68ad6abd3268838582ef14c9",
+ "scope":"Reader sensitivity on reused LVBench data, forward 7B/32B already inspected. Replicate the 32B inverse donor on 7B using identical frames and prompts, chosen before reading the inverse 32B report. Unchanged fixed byte caps. This adds answers on a second donor assignment but no independent questions or videos.",
+ "tests":"7B interaction (own compact gain relative to 64) minus (mean donor compact gain relative to 64 for two orientations). Average the two controls at question level before video clustering. Primary BF16, 95% bootstrap over 83 videos with 10000 draws and exact two-sided video sign p<0.05 with positive interval lower bound. Also report inverse alone, FP projected ties and 32B minus 7B with same orientations as descriptive estimates. Explicitly distinguish own accuracy and matched advantage. No change to primary claim on absolute answer gains."
+}

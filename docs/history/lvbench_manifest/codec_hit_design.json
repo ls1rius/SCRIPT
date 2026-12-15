@@ -1,0 +1,8 @@
+{
+ "source":"workdirs/online-codec-cross-20261213-r1",
+ "design_sha":"44f782a5afe5c1f65c2e67587412532fa43cdbd1bdcbdb6c35889ba0ea085691",
+ "labels":"workdirs/online-cell-capacity-20261213-r1/locations.json",
+ "labels_sha":"d227ab1da88c41138ccbd75bba82d706e84bab879f145f996f51fb1a95bd068d",
+ "scope":"Exploratory same LVBench 83 videos. Follow-up of known 7B crossing and earlier 32B label-exchange study. Do not use boundaries for retrieval or deployment. Frozen prior to reading 32B crossed results.",
+ "method":"For each question compare its H-selected vs L-selected time lists for intersection with its own [lo,hi) interval. Restrict primary diagnostic to those with exactly one list hitting. Orient both readers by hits rather than source quality. At same display quality compute hit-minus-miss accuracy at H display and at L display, average as main contrast in 32B and subtract as interaction. Jointly changing frames and selection is confounded. Also apply same analysis to same-video donor lists. Report source-specific direction and time-matched own vs donor net decomposition, four disjoint hit cells and unknown. Report default BF16, FP projected ties and 24 priorities, 10000 video bootstrap and exact sign test. Do not claim isolated target utility. No extra model runs."
+}

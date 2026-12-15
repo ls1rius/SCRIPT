@@ -1,0 +1,13 @@
+{
+ "eq":"workdirs/online-equal-scale-20261213-r1",
+ "index":"workdirs/online-key8-20261213-r1",
+ "eq_sha":{"7b":"f1eb80fee7ddbda5182d3ab600b576c3c0b8828f68ad6abd3268838582ef14c9","32b":"2efc5318202a2118b9314020a848088601eb1329097d6c5eaab5664f81df2e68"},
+ "index_sha":"4fc73530712453e36101015b401594a2a9a8daad9347b092b7cda6966fb5970b",
+ "inv":{"7b":"workdirs/online-inverse-small-20261213-r1","32b":"workdirs/online-inverse-donor-20261213-r1"},
+ "frozen":{"7b":"c338639a483fa4b387db250cae63181d692df312f20b982350bf867e6ad4cb91","32b":"5c84648d3ec3e1af1aa72004f8ed01bc863873267aa3a60d12586c2dadef7c35"},
+ "scope":"Exploratory reuse of LVBench 1274 questions, 83 videos. Known semantic scan untimed 7B/32B, earlier 7B timed indexed and clock results; no new indexed untimed scores seen. No new data or timing claims. Frozen before new inference.",
+ "arms":"Same untimed reader with original prompt and 16 chronological images (1344 tokens). H 64 JPEG x16384, S 192 x5461 recompute CLIP at query; K same 192 timestamps with original-intake CLIP int8 keys x768, JPEG incl header <=4693. Counter 4B included, cap 1048580. All use the same question-stem-only routing: if mm:ss choose 16 nearest to midpoint of first and last stamp, else CLIP top16. Never see target annotations when selecting. K also semantic-only for 178 clock questions as diagnostic. Stored write-time K images/keys reconstructed at end on these 83 streams, not a fresh online GPU replay.",
+ "control":"Both cyclic donor orientations within video: route the donor question itself, then assign its full list to the receiver. Reuse H and S untimed own and both donor scores only if source question has no timestamp. Verify every reference prompt, order and storage. Two score anchors per reader.",
+ "primary":"32B K minus H own absolute accuracy across all 1274. Average 24 common tie priorities within question, then cluster over 83 videos (10000 bootstrap seed 1213 and exact sign flips). Require 95 percent lower bound >0 and two-sided p<.05. Report direct own results before donors finish. No model or test change based on early output.",
+ "secondary":"K-S, S-H, routing contrast per storage versus semantic-only, average donor interaction, clock split, BF16 default and FP projected tie sensitivity, 7B and reader difference all descriptive. Separate own vs matching benefit. No inference of capacity alone."
+}

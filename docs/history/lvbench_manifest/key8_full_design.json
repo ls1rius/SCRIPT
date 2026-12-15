@@ -1,0 +1,6 @@
+{
+ "reference":"workdirs/online-key8-20261213-r1/gpu/shards/s0",
+ "sha":"4fc73530712453e36101015b401594a2a9a8daad9347b092b7cda6966fb5970b",
+ "sources":["jitter","recent-video","recent-replica"],
+ "purpose":"Audit frozen LVBench K. No improvement claim. Known final-state and reader results. Previously tested on two masked tapes. For all 83 videos, replay every arrival in time order from local 1 Hz JPEG tapes. No future access, question, or source video access by Key8. Encode accepted packets singly with same model. Round-trip state on arrival 1, 191, 192, 193 and every 300. Verify each tape hash before use and compare against original independently reconstructed final state after stream closure. Store audit records outside the writer. Persistence <=1048576 bytes. Count all updates, CLIP calls, elapsed replay seconds including tape I/O and restore, and peak torch allocated memory. Report all mismatches, including precision-only ones. Strict pass requires equality of entire serialized state for all. Does not measure raw decoding or online QA throughput."
+}

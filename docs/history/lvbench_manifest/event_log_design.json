@@ -1,0 +1,8 @@
+{
+ "source":"workdirs/online-structured-20261213-r1",
+ "sha":"dc84ae720c609cea1243b5cc39ff3f86b313f05249d6072ab5fa493853f06195",
+ "scope":"Storage audit after seeing structured scheduling results and duration/count statistics. On 431 fresh parent IDs maximum length 386, so 9988 bytes plainly fit uncompressed events. A shared vocabulary of human-readable names is not assumed free. Evaluate exact fixed-size symbolic IDs, not decoded open-vocabulary names or images. Lossless fact includes key, verb ID and post frame in event order. Excludes labels. Fixed-size per-video bytearray, reader gets only that state. Scratch storage and models separate. Unknown stop. No answer labels involved.",
+ "budgets":[512,1024,2048,4096,9988],
+ "baseline":"20-byte raw records of uint32 completion frame, 64-bit key and verb in FIFO. 4-byte stream count. Compare compact 1-byte per local symbol plus two uint64 name tables and exact 32-bit completion frame. Compare zlib level 1 compression of the same 20-byte records. Both compact codecs have a 4-byte total and 2-byte payload length, drop oldest while exceeding byte or per-type 255-symbol limit, never reconsult dropped records. Measure actual observed replay costs. No throughput claim for unoptimized implementations.",
+ "metrics":"For every prefix compare serialized decode to exact suffix and bound. At stream close report retained event fraction, fully preserved videos and current latest event recall by key, all 431 streams. Separate latest-fact retention from historical coverage. Do not equate verb reconstruction with high-level semantic QA."
+}

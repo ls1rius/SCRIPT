@@ -1,0 +1,11 @@
+{
+ "source":"workdirs/online-prefix-bits-20261213-r1",
+ "sha":"3a258423470ddf84c877427d7a940a93ef01f0479da218ca1a2aa43e549efe7a",
+ "prior":"workdirs/online-twin-capacity-order-20261213-r1",
+ "prior_sha":"441f89e5d207e7b309d68b75a4b6004d6f3087c1ae4611f86270608f96f44f4c",
+ "prior_report":"4a6af1f4c8c89155f047bc586c854a1c63666dfd94cea866e3057850c0b61fef",
+ "scope":"All 350 TwinPast pairs, same 7B, 8 untimed images, 672 visual tokens. Reused data. Frozen before new QA, before full bit replay summary. Offline reconstruction must match every audited packet digest. No performance claim from pixel error. Equal persistent budget, different computational cost.",
+ "arms":"P pooled and F fixed prefix_bits use exact early readout with up to 14 live positions. G uses greedy 8 online indices already checked, per-slot cap floor((1048576-8)/8)-20=131051 B, reduce by the same independent nested shifts until first fit. Because G encoding depends only on this image and index selection never consults images, apply the encoder only to last readouts. G is not a new full-stream pixel replay. E and A uncompressed are higher-budget references. Same as old packet reader except G uses A times. For changed images replay both N and B, including a repeated original anchor. Reuse only byte-identical 8-image views of the corresponding original branch. Answer labels only used in reporting.",
+ "primary":"Compare 7B pair-correct averaged over 720 common tie priorities on chronological N. P-F isolates sharing at fixed times and F-G compares number of stored instants vs precision with fixed allocation. Both use 97.5% two-sided 10000 stem bootstrap intervals seed 1213. Excluding zero required. Also report P-G, N-B order effects, interactions, default ties, ranges and signed margins descriptively. If precision alone differs across otherwise identical frames of paired branches report count and sensitivity to their exclusion. No generalization to natural long video.",
+ "limits":"G fixed and not pooled. A branch can influence its own allocation via unshown frames. Excluding affected cases is an exploratory conditional comparison. No equivalence from null."
+}

@@ -1,0 +1,8 @@
+{
+  "id":"lvbench-spaced-readout-1213-v1",
+  "context":"Exploratory reader experiment. 20 development videos, 275 questions. These previously supplied the reference context and deletion results. In a CPU probe of 181 windows <=60 s, suppressing within 2 cache slots reached 109 questions at 30 s tolerance vs 101 using CLIP top16, while exact hits stayed 40. Radius chosen after checking 1,2,4. No deployed selection may use timestamps from the annotation. This is not an independent evaluation.",
+  "arms":"Same 192 JPEG slots, same stored similarity values, same question stem. 16 images shown in temporal order with true times, 1344 visual tokens. high16 global CLIP and strat one per equal duration bin are archived comparisons. spaced scans by descending score (ties earlier first), accepting a candidate if every selected position differs by more than 2 in the cache grid. placebo applies identical suppression to a pseudo-random permutation of temporal positions determined by SHA256 of the video id and position. No change to the input order of the shown images. The placebo need not select identical ranks.",
+  "primary":[["spaced","high16"],["spaced","placebo"]],
+  "secondary":[["spaced","strat"],["placebo","high16"]],
+  "criterion":"Only if both primary gains on all 275 questions have a whole-video bootstrap 95% interval above zero (10000 resamples, seed 1213) consider testing on further videos. Always report the same-visual-budget baseline. Describe the realized rank costs, number of adjacent selected pairs and exact / 30s / 90s reference coverage. Interpret expanded windows only as diagnostics."
+}

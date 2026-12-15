@@ -1,0 +1,8 @@
+{
+ "version":"suffix-qa-v1",
+ "source":"workdirs/online-suffix-coverage-20261213-r1",
+ "sha":"415601cd878e33c52d9e91e2611ec96d28f72acd4c23290ea5be9abb41a4e609",
+ "scope":"After both pre-specified early W32 localization gains relative to full-span coverage were observed. Coordinate coverage matched suffix early hits exactly on both, and late hits declined. All prior QA groups and the benchmark have been inspected. Exploratory within-video paired checks, no independent confirmation claim.",
+ "population":"All 281 variable and 275 fixed early/late pairs (111 and 164), no middle QA. The 192-slot W32 bank exists in every condition. Only images from the actual question prefix, chronological real times, unchanged prompt, 16 images and 1344 visual tokens per 7B call. Reuse global W32 from the frozen original timed run, verify exact JPEGs and token budget, collapse identical lists within question. Compare anchor, global, full horizon, coordinate, suffix. Phase and ground truth only for analysis. Fixed and variable reported separately.",
+ "primary":"Suffix minus full at early asking. Require gains with 95 percent lower limit above zero and two-sided whole-video sign flip p below .05 in both variable and fixed groups. Also require early benefit over coordinate and anchor in both before attributing benefit to the suffix constraint itself. Report early-minus-late and late contrasts, comparisons to global, common 24 priorities. Question weighting, 10000 source video bootstrap draws with seed 1213, direct A-D BF16 default alphabetic first. Verify every shard gate. No pooling for a positive claim."
+}

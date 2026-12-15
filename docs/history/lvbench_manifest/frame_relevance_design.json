@@ -1,0 +1,11 @@
+{
+ "source":"workdirs/online-index-route-20261213-r1",
+ "design":"1631a1ee5bdd552d6c0f1be6456a3afe3aa8dc19c85d869cd07686cb3f3adb39",
+ "frozen":"f499db0d2af003f87885980de278dd66659262842e736e97a5dad2d149fd700e",
+ "labels":"workdirs/online-cell-capacity-20261213-r1/locations.json",
+ "labels_sha":"d227ab1da88c41138ccbd75bba82d706e84bab879f145f996f51fb1a95bd068d",
+ "scope":"Exploratory LVBench reuse after missed_evidence 7B insertion result and aggregate rank review. No new relevance scores seen. 1096 no-clock questions, 1089 with spans. No tuning on this dataset. Same K image bank and storage. No access to options, other queries, labels, ground truth, time or reader outputs by scorer. This is a costly full scan over stored images at query time, not a constant-attention read.",
+ "method":"Qwen2.5-VL-7B scores each stored image in isolation, original dimensions 84 visual tokens. System: You judge whether a video frame contains useful visual evidence for a question. User: one image then Question: {stem} followed by Does this frame show evidence that would help answer this question? Reply with Yes or No. Raw BF16 logit difference Yes minus No, tie earlier. Primary equal-weight within-bank z-score sum with archived Key8 CLIP scores, no learned coefficients. Final top16 chronological.",
+ "primary":"Fused ranking minus archived Key8 at 16 on all labeled non-clock queries. Exact hit in left-closed right-open span. Cluster by source video seed1213 10000 draws positive 95 percent lower and p<.05 exact sign flip to proceed to QA. Do not use interim results for selection. Recheck all original scores and timestamps.",
+ "secondary":"VLM only, rerank top32 and top64 with the same global fusion scores, strongest 15 original plus one highest fused outside, rank curves, single and multiple stored cases and unstored. Report matched vs other queries, strict disjoint pairs, recoveries and losses, sensitivity to tied logits and wall time. If primary passes, 7B compare original untimed answers to fused on all 1096 plus inverse donor control. No claim of fixed total visual compute."
+}

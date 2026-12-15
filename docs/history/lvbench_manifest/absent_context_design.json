@@ -1,0 +1,7 @@
+{
+ "source":"workdirs/online-capacity-exchange-20261213-r1",
+ "ties":"workdirs/online-mid-ties-20261213-r1/checked.npz",
+ "tie_sha":"07c09884489f440eb360751965a7b0b05a6ac79c52c13df0533f035ef0124481",
+ "scope":"Exploratory after seeing +18 / 436 on 32B and -6 / 436 on 7B where neither bank contains an annotated instant. Reuse both readers' existing untimed outcomes and matched and rotated image lists. No new model calls or interval-dependent inference.",
+ "diagnostic":"Partition the 436 by whether any of the matched 16 images falls inside the annotated half-open interval expanded by 30 s on each side in each condition. Report gains, losses, persistent and absent. On the same questions evaluate matched accuracy change, rotated change and their paired difference. Secondary: evaluate cases with no image near the annotation in any of the four lists at 30 seconds and sensitivity at 10, 60 and 120 seconds. Use the same video-cluster intervals and BF16 default + FP32 tie sensitivity. No significance selection or localization mechanism claim. The 30 second value is a scale choice made after viewing aggregate results."
+}

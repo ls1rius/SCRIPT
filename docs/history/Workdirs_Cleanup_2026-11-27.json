@@ -1,0 +1,118 @@
+{
+ "at": "2026-11-27",
+ "authorized_by": "user (cleanup request; three categories selected)",
+ "whole_dirs": [
+  {
+   "path": "/mnt/ssd2/hli/work/workdirs/VideoAgent/WL5-lavila-caption-grounded-frames-500-20261127-r1",
+   "bytes": 87052116,
+   "state": "prepared"
+  },
+  {
+   "path": "/mnt/ssd2/hli/work/workdirs/VideoAgent/R-qcap-rewrite-500-20261124-r1-s0",
+   "bytes": 15923656,
+   "state": "superseded_before_model_calls"
+  },
+  {
+   "path": "/mnt/ssd2/hli/work/workdirs/VideoAgent/R-qcap-rewrite-500-20261124-r1-s1",
+   "bytes": 15693754,
+   "state": "superseded_before_model_calls"
+  },
+  {
+   "path": "/mnt/ssd2/hli/work/workdirs/VideoAgent/Q3-filter-only-300-20261105-r1",
+   "bytes": 28012952,
+   "state": "superseded"
+  },
+  {
+   "path": "/mnt/ssd2/hli/work/workdirs/VideoAgent/Q3-coverage-repair-300-20261105-r1",
+   "bytes": 28012967,
+   "state": "superseded"
+  },
+  {
+   "path": "/mnt/ssd2/hli/work/workdirs/VideoAgent/U-unit-score-500-20261124-r1-s0",
+   "bytes": 13314355,
+   "state": "failed"
+  },
+  {
+   "path": "/mnt/ssd2/hli/work/workdirs/VideoAgent/U-unit-score-500-20261124-r1-s1",
+   "bytes": 12988591,
+   "state": "failed"
+  },
+  {
+   "path": "/mnt/ssd2/hli/work/workdirs/VideoAgent/U-unit-score-500-20261124-r2-s0",
+   "bytes": 13902948,
+   "state": "failed"
+  },
+  {
+   "path": "/mnt/ssd2/hli/work/workdirs/VideoAgent/U-unit-score-500-20261124-r2-s1",
+   "bytes": 13580849,
+   "state": "failed"
+  },
+  {
+   "path": "/mnt/ssd2/hli/work/workdirs/VideoAgent/U-typed-narration-399-20261112-r1-s0",
+   "bytes": 8437126,
+   "state": "failed"
+  },
+  {
+   "path": "/mnt/ssd2/hli/work/workdirs/VideoAgent/U-typed-narration-399-20261112-r1-s1",
+   "bytes": 8398329,
+   "state": "failed"
+  },
+  {
+   "path": "/mnt/ssd2/hli/work/workdirs/VideoAgent/U-typed-narration-399-20261112-r1-s2",
+   "bytes": 8391568,
+   "state": "failed"
+  },
+  {
+   "path": "/mnt/ssd2/hli/work/workdirs/VideoAgent/VideoTree-metrics-500-20261111-r1",
+   "bytes": 16122172,
+   "state": "failed_preparation"
+  },
+  {
+   "path": "/mnt/ssd2/hli/work/workdirs/VideoAgent/Q6-RL-200train-300val-20261106-r1",
+   "bytes": 50130315,
+   "state": "failed"
+  },
+  {
+   "path": "/mnt/ssd2/hli/work/workdirs/VideoAgent/Q6-RL-200train-300val-20261106-r2",
+   "bytes": 50129660,
+   "state": "failed"
+  },
+  {
+   "path": "/mnt/ssd2/hli/work/workdirs/VideoAgent/Q6-RL-200train-300val-20261106-r5",
+   "bytes": 40774675,
+   "state": "failed"
+  }
+ ],
+ "files": [
+  {
+   "path": "/mnt/ssd2/hli/work/workdirs/VideoAgent/Q6-RL-fixed3-200train-300val-20261107-r1/training/policies",
+   "versions": 293,
+   "first": "v000076",
+   "last": "v000368",
+   "bytes": 8906308270,
+   "kept": "/mnt/ssd2/hli/work/workdirs/VideoAgent/Q6-RL-fixed3-200train-300val-20261107-r1/adapter"
+  },
+  {
+   "path": "/mnt/ssd2/hli/work/workdirs/VideoAgent/Q6-RL-200train-300val-20261106-r6/training/policies",
+   "versions": 69,
+   "first": "v000007",
+   "last": "v000075",
+   "bytes": 2097388926,
+   "kept": null
+  },
+  {
+   "path": "/mnt/ssd2/hli/work/workdirs/VideoAgent/Q6-RL-200train-300val-20261106-r4/training/policies",
+   "versions": 6,
+   "first": "v000001",
+   "last": "v000006",
+   "bytes": 182381640,
+   "kept": null
+  },
+  {
+   "path": "/mnt/ssd2/hli/work/workdirs/VideoAgent/R-score-head-20261125-r1/shards/*/runs/*/features.pt",
+   "files": 3872,
+   "bytes": 9274059776
+  }
+ ],
+ "total_bytes": 20871004645
+}

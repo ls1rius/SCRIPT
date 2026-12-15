@@ -1,0 +1,12 @@
+{
+  "id": "lvbench-capacity-1213-v1",
+  "train": "No training. Batches 001 and 002 are development. Batches 003 and 004 are reserved for the other direct-prefix test. Do not include them in this comparison.",
+  "test": "All full videos in successive LVBench baseline batches from 005 onward until the manifest of 103 distinct videos is exhausted. Do not drop types or select cutoffs from interim results. Report a final paired comparison once. All questions with and without reference intervals.",
+  "writer": "Identical one-pass 1 Hz arrivals and 336x196 JPEG packets capped at 16384 bytes including record metadata. Exact dyadic subprefix replay at 16,64,192 slots. Time-ordered samples. Same CLIP similarity over retained records. Report nested variable-length state separately where present.",
+  "reader": "Qwen2.5-VL-7B with unprefixed direct A-D logits and the same prompt, 16 selected frames with real timestamps. Query is the stem only for CLIP. Selection by descending score with earlier frame breaking ties.",
+  "control": "Sort question IDs by sha256 of 'lv-rotate-v1/' plus video key plus slash plus UID. Circularly rotate 192-slot retrieval lists by one within each video; no fixed points. Each multiset of retrieved lists is identical between matched and control queries by construction. Never send another question, answer, or reference interval to the reader.",
+  "primary": [["k192","k16"],["k192","rotated"]],
+  "criterion": "Require positive differences and lower endpoints >0 for both question-weighted 95% percentile bootstrap CIs. Resample entire videos 10000 times with seed 1213. No early success call. First contrast tests larger store with question-dependent retrieval; second isolates matching a question with the right retrieval.",
+  "secondary":[["k64","k16"],["k192","k64"],["k192","text"],["nested_top","k192"]],
+  "diagnostics": "Short reference windows <=60 s, exact storage hits then selected hits, answer flip counts, and mean accuracy across videos. Byte accounting excludes model parameters and query scratch. Readout budget fixed at 1344 visual tokens; CLIP cost grows with capacity."
+}

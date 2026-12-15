@@ -1,0 +1,8 @@
+{
+ "prior":"workdirs/online-adaptive-quality-20261213-r1",
+ "lv":"workdirs/online-interval-lv-20261213-r1",
+ "nlq":"workdirs/online-nlq-transfer-20261213-r1",
+ "motivation":"The development mean predicted use but marked more outside than inside the interval among queries selecting both. Existing development non-clock localization raw 38, center 39, half 38. This is a frozen transfer of full mean subtraction to the same two endpoints used in the composition analysis. Their raw outcomes and aggregate inside vs outside rates are known.",
+ "primary":"Subtract the development mean dot normalized int8 image key from each question score, rank the 192 keys by the difference and keep 16, ties earlier. Compare any in-window hit against raw among 1089 LV and 444 NLQ. Need positive 95 percent video-cluster bootstrap lower bound and exact two-sided sign flip p below .05 for both to claim transfer. Run 1096 LV QA with uniform banks if LV passes, independent of NLQ. Otherwise report localization only.",
+ "secondary":"Half subtraction and mean alone. Also conditional distribution of the query-specific contributions inside the 16. No other evaluation question used. No optimization on these outcomes."
+}

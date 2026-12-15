@@ -1,0 +1,8 @@
+{
+ "source":"workdirs/online-twin-capacity-order-20261213-r1",
+ "sha":"441f89e5d207e7b309d68b75a4b6004d6f3087c1ae4611f86270608f96f44f4c",
+ "study":"workdirs/online-fresh-order-20261213-r1",
+ "dev":"workdirs/online-transfer-data-20261213-r1",
+ "replica":"workdirs/online-chronology-data-20261213-r1",
+ "purpose":"Verify both untimed order inputs directly from every raw TwinPast video, with independent fixed 14 and 8 RGB slot buffers, exactly one pre-query pass at 4 Hz per branch. Verify source digest, times, ordinals, decoded pixel identity to readout files. No new labels. Count shared timestamps and positions, final timestamp offsets, temporal span, and exact pixel equality across branches for all selected positions. Offline comparisons only, never retain both streams in a single online policy. Storage excludes current input, decoder, indices and offline checks."
+}

@@ -1,0 +1,10 @@
+{
+ "title":"Double the temporal density at a fixed one MiB persistent byte cap",
+ "source":"workdirs/online-key8-20261213-r1",
+ "tapes":["workdirs/online-recent-video-20261213-r1","workdirs/online-recent-replica-20261213-r1","workdirs/online-jitter-20261213-r1"],
+ "known":"The original 192-slot W0 endpoint and target coverage are known. Exploratory paired experiment on the previously inspected 83 videos. No validation-set fitting.",
+ "storage":"1 Hz input, dyadic online eviction. Both banks use one single-image CLIP int8 768-D key per admitted original packet. 192 x 5461 + 4 bytes vs 384 x 2730 + 4 bytes. Compact JPEG with header <= 4693 vs 1962 bytes. No source reaccess at query time. Reconstruct surviving records independently from full tapes, compare 192 subset keys and timestamps to archive. Also sequentially replay the shortest stream per shard, restoring every 300 arrivals and check exact final bytes. Report logical CLIP cost separately.",
+ "read":"Only query stem, no clock, original time order top16 CLIP, tie earlier. No new ranking method. Match intensive and low-quality 192 with identical choices, and low-quality 384 with its own choices. All use 16 images and identical reader. Reuse previously measured key8 192 answers only after a replay gate.",
+ "primary":"QA correct 384 low minus 192 normal, all 1096 non-clock questions. Require positive lower endpoint of 95% video-cluster bootstrap and exact two-sided sign-flip p<.05. Secondary QA controls 192 low minus 192 normal and 384 low minus 192 low. Also evaluate 754 short targets, descriptive only. Run QA regardless of retrieval performance.",
+ "secondary":"Storage and top16 localization on all 1089 with bounds, plus <=60s short and >60s. Count new and lost hits, dilution from added distractors on previously covered targets, and how many newly covered targets are read. No pooling with clock or missing intervals. No semantic claim from coverage alone."
+}

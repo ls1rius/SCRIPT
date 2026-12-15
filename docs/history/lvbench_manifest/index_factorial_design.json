@@ -1,0 +1,5 @@
+{
+ "trigger":"Single-query vs original same-video text batches changed one selected frame in 28 of 1549 questions. This is a retrospective numerical audit. Use all 103 videos and questions, no labels.",
+ "method":"Check sealed image vectors against full independent re-encoding of original JPEGs. Form the Cartesian product of original batch or isolated unpadded text vectors, and matrix or row-wise similarity. Keep raw image keys unchanged between arms. Compare both diagonal arms with stored results. For the isolated text input also compare full independent image scan against keyed retrieval under the same row-wise product. Recomputed isolated text vector values were previously saved as query scratch and will be replayed exactly.",
+ "report":"Top16 membership mismatches, max absolute score drift and cutoff score gap. Do not infer QA score changes without reader inference."
+}

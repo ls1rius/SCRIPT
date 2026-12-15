@@ -1,0 +1,11 @@
+{
+  "version":"chronology-1213-v1",
+  "development":"Original transfer set of 120 pairs. Hypotheses chosen after raw-pixel and interval placement audit.",
+  "test":"All 89 remaining valid and stem-deduplicated pairs after pilot 60 and transfer 120. Prioritize the hash order of stream-1213- plus pair ID. Separate clips may share source material.",
+  "readout_primary":"On individual clips replay Qwen2.5-VL-7B, same question, labels, time labels and spread16 indices as order-v1. Test natural vs reverse for paired accuracy, two-sided exact binomial on discordant pairs. Replicate if natural higher and p < .05. Shuffle and two halves exploratory.",
+  "stress_primary":"Controlled stream of prefix clips at 4 fps, one pair changed, all other observations held equal. Average over cyclic shifts of hash order to vary absolute placement. 192 bounded JPEG slots. Test episode-balanced vs dyadic spread and 40-second regular pseudo-segments on the fraction of pairs where every annotated interval in both branches contains a retained JPEG-decoded pixel difference. Report exact averages across rotations. Do not treat rotations as independent samples. No claim about QA from this endpoint.",
+  "stress_secondary":"Any retained JPEG-decoded input difference (upper bound) and any per-interval coverage without requiring pixel changes. Boundaries for episode-balanced available on arrival; this is privileged. Frames after each original question time excluded.",
+  "byte_limit":3161156,
+  "slot_bytes":16384,
+  "slots":192
+}

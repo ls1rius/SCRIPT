@@ -1,0 +1,11 @@
+{
+ "source":"workdirs/online-minimax-20261213-r1",
+ "audit_sha":"b26b1660c2402638638c3a4f3f7db1e381e14e6c23ea6b95a887a6928059ab83",
+ "frozen_sha":"b0890d90c6db8fafcc44f0a146f53fc7f1e8423ddb77d69ca054eff5deaf6b6d",
+ "policy_sha":"c6fab861658b37891dc87e4cd4229004912e112982f56f29972ad729ee217401",
+ "labels":"workdirs/online-cell-capacity-20261213-r1/locations.json",
+ "labels_sha":"d227ab1da88c41138ccbd75bba82d706e84bab879f145f996f51fb1a95bd068d",
+ "scope":"Exploratory reuse. Choose geometric timestamps to minimize the longest missed interval within the first ceil(n/2) observations at all n with r eligible distinct frames read (or all when fewer), r+m retained. No targets, questions, other branch, final length or model scores used. Prior greedy and exact QA known. Q11 job running, no Q11 QA results consulted.",
+ "twin":"Replay all 350 pairs independently at 4 Hz. Same fixed per-slot encoding as Q, 1 MiB incl counter and headers, current packet, scratch, verification copies, model and outputs separate. H9 H10 H11 at r=8 for coverage and distortion. Infer H11 both N/B with 7B. One primary chronological H11 minus Q11 both correct averaged over 720 common tie priorities, 10000 bootstrap by 329 stems seed 1213 lower 95% >0 and exact two-sided sign flip p<.05. F,G,order effects descriptive. Half constraint applies to H policies, not old policies; note possible benchmark-specific bias.",
+ "lv":"At actual 1 Hz final stops on 83 LVBench videos report annotated event hits fully within first ceil(n/2) and over all valid intervals. Pair H11 vs Q11 and exact early spread16, H22 vs exact early spread32, plus uniform prefix stored spread of size 11 or 22 read earliest r. Include realized gap ratios on all prefixes. Offline localization only. No interval use at write or read."
+}

@@ -1,0 +1,41 @@
+{
+  "at": "2026-11-11T18:46:03.362427+08:00",
+  "user_request": "按照现在的方案更新论文内容以及摘要",
+  "paper_root": "/mnt/ssd2/hli/work/projects/VideoAgent/SCRIPT/paper/SCRIPT_CVPR2027",
+  "title": "SCRIPT: Source-Preserving Evidence Selection and Repair for Long-Video Question Answering",
+  "changes": [
+    "Rewrite abstract/introduction/method around Q4/Q4+ and observed selection-loss review",
+    "Describe five logical extraction components and seven fact collections without claiming full graph reasoning",
+    "Add native LaTeX method diagram and matching supplement",
+    "Use new VideoTree313/500, Q4/Q4+316/500 and secondary Q5/Q5+194/195 on original300",
+    "Report paired counts/p-values, QA denominators, processing/source dependencies and output-protocol differences",
+    "Add verified VideoRAG/G2F-RAG/REVEAL/TRACE/compression references; avoid first/SOTA/repair-gain claims",
+    "Retain historical figures and results with explicit scope",
+    "Add Chinese abstract and update README plus static evidence snapshot"
+  ],
+  "checks": {
+    "evidence_input_hashes_unchanged": true,
+    "main_compiled": true,
+    "supplement_compiled": true,
+    "main_has_no_latex_warnings": true,
+    "supplement_has_no_latex_warnings": true,
+    "all_pdf_pages_visually_checked": true,
+    "main_pages": 7,
+    "main_no_missing_pdf_refs": true,
+    "supplementary_pages": 7,
+    "supplementary_no_missing_pdf_refs": true
+  },
+  "file_sha256": {
+    "paper/SCRIPT_CVPR2027/main.tex": "d45b72660a4b211de7fb0b89f43d0750118cb7e969494958f6eeec47175623f9",
+    "paper/SCRIPT_CVPR2027/main.pdf": "5ba62574a34402e6e07f73e32fa076e1e4bb0b3b24e9f62248c5905d455d344f",
+    "paper/SCRIPT_CVPR2027/supplementary.tex": "ba2722d684dfd33c12cbf17747497345f498befa3783879093532f0bc56672fb",
+    "paper/SCRIPT_CVPR2027/supplementary.pdf": "4f2a8c116fb15e3f07102fc87da5fc75f4da0e22017b5fa01e0de73f4d0d0872",
+    "paper/SCRIPT_CVPR2027/main.bib": "39461d6f20a60083365c16216c5032b7902ceeb8358d1ab75c0420bdb70de7a3",
+    "paper/SCRIPT_CVPR2027/README.md": "2659a8301c0cd07f0f36bf86f52d19a27f8fc478717534289da760adc54cf2d4",
+    "paper/SCRIPT_CVPR2027/evidence_snapshot_2026-11-11.json": "de419788fec42dba6e82b16e387956d44cac682d9bb930e930a2f3f1835433e4"
+  },
+  "q6_stage": "paused_by_user",
+  "new_model_calls": 0,
+  "experiment_artifacts_modified": false,
+  "style": "Existing CVPR2027 style retained; current submission rules not newly audited"
+}

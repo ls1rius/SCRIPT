@@ -1,0 +1,10 @@
+{
+  "id":"lv-read-resolution-1213-v1",
+  "status":"Exploratory development on the first 20 videos after seeing the 16/64/192 rank breakdown. Use every question, including those without timestamps. No additional test rollout based on incomplete results.",
+  "population":"Batches 001-004, 275 questions. Separate from the held-out capacity test.",
+  "write":"Same question-blind one-pass 192-slot 336x196 JPEG store and identical question-stem CLIP ranking at high resolution before the reader. No re-encoding for similarity.",
+  "read":"Always 1344 visual tokens. high16 uses 16 full-size images. mixed32 uses the top 32, at full size for the eight highest and 196x112 BOX for the rest. random32 uses identical 32 frames at identical timestamps and assigns eight full-size images by the smallest SHA256 values of read-res-v1/key/uid/rank with one-based rank. low48 uses 48 reduced images. Earlier timestamp breaks score ties. Restore chronological order. Text length, runtime and total tokens can increase.",
+  "primary":[["mixed32","high16"],["mixed32","random32"]],
+  "secondary":[["low48","high16"],["mixed32","low48"]],
+  "decision":"A replication with the same mixture is motivated if both primary paired net gains are positive and their 95% whole-video percentile bootstrap intervals have lower endpoints above 0. If only coverage increases, check losses on already-retrieved questions before adding reader calls. No accuracy claim from this development study."
+}

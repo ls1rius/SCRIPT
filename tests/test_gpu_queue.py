@@ -13,6 +13,43 @@ def inventory(free_indices=(), busy_indices=()):
         utilization=100 if i in busy_indices else 0) for i in range(4)}
 
 
+class ProjectGPUAccessTests(unittest.TestCase):
+    def test_admission_filters_physical_indices(self):
+        self.assertEqual(queue.preferences({}), ['0','1','3'])
+        self.assertEqual(queue.preferences(dict(preference=list('2301'))), ['3','0','1'])
+        self.assertEqual(queue.preferences(dict(gpu_index='2,1')), ['1'])
+        with self.assertRaises(ValueError):
+            queue.preferences(dict(preference=['2']))
+
+    def test_gpu3_window_is_morning_only(self):
+        import time
+        for hour, expected in ((0, ('0','1','3')), (11, ('0','1','3')), (12, ('0','1')), (23, ('0','1'))):
+            with patch.object(queue.time, 'localtime', lambda h=hour: time.struct_time((2026,12,16,h,0,0,2,350,0))):
+                self.assertEqual(queue.window_gpus(), expected)
+
+    def test_gpu3_window_starts_on_2026_12_16(self):
+        import time
+        for day, hour, expected in ((14, 3, ('0','1')), (14, 22, ('0','1')), (15, 0, ('0','1')), (15, 11, ('0','1')), (16, 0, ('0','1','3')), (16, 11, ('0','1','3')), (16, 12, ('0','1'))):
+            with patch.object(queue.time, 'localtime', lambda d=day, h=hour: time.struct_time((2026,12,d,h,0,0,0,348,0))):
+                self.assertEqual(queue.window_gpus(), expected)
+
+    def test_afternoon_acquire_never_watches_gpu3(self):
+        import time
+        seen = []
+        with patch.object(queue.time, 'localtime', lambda: time.struct_time((2026,12,16,22,0,0,2,350,0))), \
+             patch.object(queue, 'inventory', lambda: inventory(free_indices=(3,))), \
+             patch.object(queue.time, 'sleep', side_effect=StopIteration):
+            with self.assertRaises((StopIteration, RuntimeError)):
+                with queue.acquire_exclusive(dict(preference=list('013'), maximum_utilization=100,
+                        stable_observations=1), seen.append):
+                    pass
+        self.assertEqual(seen[0]['watched_gpu_indices'], ['0','1'])
+
+
+# Retain four-device coverage for the simulated scheduler, without using live devices;
+# the GPU3 time window is pinned open so these tests do not depend on the wall clock.
+@patch.object(queue, 'ALLOWED_GPUS', tuple('0123'))
+@patch.object(queue, 'window_gpus', lambda: tuple('0123'))
 class GPUQueueTests(unittest.TestCase):
     def test_memory_rank_selects_any_card_instead_of_always_gpu_zero(self):
         policy=dict(preference=['0','1','2','3'], minimum_free_mib=32768,

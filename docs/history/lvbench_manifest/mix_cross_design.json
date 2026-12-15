@@ -1,0 +1,9 @@
+{
+ "sources":["workdirs/online-recent-video-20261213-r1","workdirs/online-recent-replica-20261213-r1"],
+ "mixed_parent":"workdirs/online-mixed-read-20261213-r1",
+ "age_parent":"workdirs/online-age-route-20261213-r1",
+ "scope":"Replication of a previously observed positive on 43 jitter videos in 40 different videos using 30/60/600 second fixed delays. Global and recent-only outcomes already known, mixed visual scores unobserved. 39 contributing videos, 275 questions, 714 observed delay trials with 60 s available only in the second cohort.",
+ "fit":"Exclude all observations on the evaluated video from every fitting step including class balancing and scaling. Same features, training target, logistic regression and probability >=0.5. All 3 phases get equal fit weight. No answer labels or QA scores for fitting. No changes to mixed selection.",
+ "primary":"Adaptive mix vs W32 global. All 714 trials equal weight, video paired exact two-sided sign flip p<.05 and 95% video bootstrap lower bound positive required. Do not pool the jitter cohort. Fixed delay and cross-fitted estimates limit independence.",
+ "secondary":"W8 global, always mix, stage and source breakdowns, ties, switched subset, shared early/late pair only. Replication success requires primary, not any secondary."
+}

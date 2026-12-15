@@ -1,0 +1,6 @@
+{
+ "id":"key8-latency-1",
+ "aim":"Isolated query cost, not reader latency or cold ingestion. All comparisons post-hoc, timing on a shared GPU is descriptive.",
+ "unit":"One query per retained LVBench video (83), minimum SHA256 of 1213/key/uid; each repeated four times. All four arms receive exactly the same question stem independently. Sort videos and arms by fixed hashes; rotate the four arms once per round for all four positions. Warm up all arms once then reopen state per timed call. CLIP already resident. OS page cache uncontrolled. Synchronize CUDA at phase boundaries. Include tokenization, CLIP text, reopening, verifying packet structure, CLIP image computation where relevant, matching, reading and decoding output 16 images. Omit answer generation, state creation, and external validation checks. Report timing after four rounds are averaged per video, unweighted across 83 videos; bootstrap videos for average differences.",
+ "arms":"k64 on-demand scan, 192 x 5461 byte JPEG on-demand scan, 192 x 4693 byte JPEG on-demand scan with keys ignored, and 192 x 4693 plus stored 768 byte key. Scan reuses the already decoded images. Key retrieval decodes only 16 selected images. Compare selected lists vs earlier batched text retrieval and check repeated isolated calls are deterministic. Different text batching may legitimately change near ties."
+}

@@ -1,0 +1,18 @@
+{
+  "scope": "Single exploratory LVBench end-of-video comparison. Only 20 frozen development sources and all 276 eligible questions. No interval, answer, question or future source in clip writing. No reserve or writeback. Not an independent HAVEN reproduction.",
+  "hypothesis": "Scene context and local entity evidence improve retrieval beyond the same clip descriptions, without adding text or calls to the answer reader.",
+  "model": "/mnt/ssd2/hli/work/checkpoints/Qwen/Qwen2.5-VL-7B-Instruct",
+  "encoder": "/mnt/ssd2/hli/work/checkpoints/bge-base-en-v1.5",
+  "sampling": "workdirs/stream-haven-readiness-20261215-r1",
+  "cohort": "workdirs/stream-event-phases-20261215-r1",
+  "baseline": "workdirs/stream-replay-qa-20261214-r1",
+  "access": "workdirs/stream-replay-access-20261214-r1",
+  "writer": "20 midpoint observations per full 30s clip. Greedy Qwen captions with appearance mentions. Group adjacent descriptions in 24-clip windows with 3-clip overlap. Never resolve identity by string equality.",
+  "retrieval": "M verified whole-tape mixed CLIP rank. F rank clips by BGE similarity to question and options. H rank by mean of clip, contiguous scene centroid and best local entity similarity, falling back to clip if no entity. Both F and H choose 4 top clips x 4 highest mixed CLIP frames from the corresponding 20-view samples; fill shortages by remaining rank, then chronological presentation. Matched 16 frames, no memory text passed to reader.",
+  "gate": "H net >=6 vs each of F and M with more videos up than down in both comparisons, 24 common letter priorities averaged without repeated inference. Report malformed responses and coverage separately. No tuning on reserve.",
+  "batch": 4,
+  "lease_mib": 22528,
+  "reader_mib": 14336,
+  "clip_tokens": 192,
+  "scene_tokens": 160
+}

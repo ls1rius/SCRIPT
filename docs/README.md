@@ -1,5 +1,15 @@
 # 文档索引
 
+记忆架构　[流式视频记忆的七层组织方案](Streaming_Memory_Layers.md) · [记忆概念结构图](Memory_Structure.md)
+
+当前科研目标　[流式视频记忆、按需回看与可撤销修订](Online_Memory_Goal.md) · [目标全文](Online_Memory_Goal.md#下一阶段目标全文) · [对照与验收标准](Online_Memory_Goal.md#对照与验收标准)
+
+最新阶段总结　[流式记忆、按需回看和可撤销修订 · 12 月 14 日晚](history/Streaming_Stage_2026-12-14.md) · [剪辑与场景关联](history/Streaming_Discontinuity_2026-12-14.md) · [跨问题写回](history/Streaming_Writeback_2026-12-14.md)
+
+研究交接　[流式回看实验与新会话目标](history/Streaming_Replay_2026-12-14.md) · [论文与复现线索](Streaming_Replay_Literature.md) · [HAVEN 差异分析](history/HAVEN_Research_Direction_2026-12-14.md)
+
+项目与前期记录　[项目指南](../AGENTS.md) · [12 月 14 日早期实验记录](history/Online_Memory_Results_2026-12-14.md) · [前一阶段总结](history/Online_Memory_Stage_2026-12-14.md)
+
 2026-11-06：**默认研究/评测主线为 Q v4 自适应，Q4+ 为首选及主要报告结果，Q4 为同证据对照。** 未训练版500题均316/500（63.2%），后续以Q4+为主要比较基线；固定6轮训练版仍在原300题开发验证。见 [默认方案登记](experiments/Default_Q_V4_Adaptive_2026-11-05.json) 和 [最新结果记录](history/Q4_Completed500_Fixed6_Progress_2026-11-06.json)。v3完整版及L保留历史比较，关闭早停组仅作历史消融。
 
 当前使用方式和默认 L／可选 E、F、I、M、N 入口见 [项目 README](../README.md)。L 是 I 加独立证据规划筛选，完全版默认仍为 E。

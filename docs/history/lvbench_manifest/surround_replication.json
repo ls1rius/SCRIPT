@@ -1,0 +1,11 @@
+{
+  "id":"lvbench-surround-replication-1213-v1",
+  "prior":"After all 181 development questions. Near context with no in-window frame beat far RGB at the same displayed times by 30/181. Matched versus context was +7/99 with inconclusive interval. No outcomes of the new interventions are known on the other 83 videos. Prior full-dataset storage counts and partially overlapping baseline progress are known.",
+  "cohort":"Use the exact 83-video capacity-test split from cohort.json. All valid closed integer-second time_reference windows 1 to 60 s inside the observed video. 900 questions, including 464 with at least one stored reference and 436 without. No further filtering. Wait for complete intervention readouts before measuring accuracy.",
+  "methods":"Reuse the 192-slot JPEG bank, 7B direct A-D scoring, 16 high resolution images and the frozen development selection and clock rules. No CLIP score is used for this diagnostic. Only the first query additionally replays a k16 gate from an already scored test video, for technical verification. That anchor does not enter accuracy summaries. The new gap120 arm uses the same nearest-midpoint logic after masking every time in [lo-120, hi+120), hi exclusive. Real clocks.",
+  "primary":[["context","far"],["matched","context"]],
+  "populations":["all 900","464 with h>0"],
+  "criterion":"As in development, evaluate each claim separately with positive net and positive lower limit of its paired whole-video 97.5% percentile bootstrap interval (10000 resamples, seed 1213, Bonferroni for two). Count gains, losses and sampled videos. The second contrast retains the actual annotated images rather than the nearest h outside images and uses identical extra images in both arms.",
+  "secondary":[["context","far_true"],["near","context"],["near","matched"],["context","gap120"],["gap120","far_true"]],
+  "limits":"Reference time is privileged. The shifted RGB clock is false, adjacent context can contain alternative evidence and deletion changes clock strings. Gap120 may retain images shared with context. These are mechanism checks, not practical retrieval methods. The same video keys are used in the original capacity analysis. Do not select interventions, sample size or deployment thresholds from these results."
+}

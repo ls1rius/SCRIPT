@@ -1,0 +1,6 @@
+{
+ "source":"workdirs/online-mid-capacity-20261213-r1",
+ "sha":"9c2289aa7d7a70533f3b7829e47a45c714bf634d677c53f9d52d6067e0f18ef6",
+ "motivation":"Post-hoc sensitivity analysis after the 32B matched and interaction tests passed and the corresponding 7B tests did not. No new external test. Check every answer from raw stored outputs, including the two archived 7B matched and rotated 192-slot views and small. Re-score only BF16 top-tied views of those three 7B conditions, plus a gate if needed. Exact decisions on tied classes using same last hidden activation projected into four letters in FP32 (smaller index for exact FP32 tie). Require BF16 recovery of original letter logits, same raw and same tokens.",
+ "analysis":"Verify default and all 24 priorities, paired video bootstrap and exact sign-flip for direct 192 minus 64 and difference in matching advantages, both readers and their interaction. Check range of leave-one-video-out estimates, video-equal-weight estimates, and 64/192 same rotation. Combine existing FP32 projections at 64 and at 32B 192 with replayed 7B ties. No model size claim from one significant and one non-significant result."
+}
